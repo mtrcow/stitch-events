@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "updated": "2026-12-10",
+  "timezone": "Asia/Hong_Kong",
+  "note": "人手整理自各場館官方網站；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。",
+  "events": [
+    {
+      "id": "ktsp-wtt-finals-2026",
+      "title": "WTT香港總決賽2026",
+      "venue": "啟德體藝館",
+      "area": "啟德",
+      "category": "sport",
+      "shows": [
+        {
+          "date": "2026-12-09",
+          "start": "18:00"
+        },
+        {
+          "date": "2026-12-10",
+          "start": "18:00"
+        },
+        {
+          "date": "2026-12-11",
+          "start": "18:00"
+        },
+        {
+          "date": "2026-12-12",
+          "start": "18:00"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/wtt-finals-hong-kong-2026",
+      "note": "每日另有日場（11:00／12:00），呢度只列最後一節開始時間"
+    },
+    {
+      "id": "ktsp-jason-zhang-2026",
+      "title": "張杰「未·LIVE」巡迴演唱會",
+      "venue": "啟德主場館",
+      "area": "啟德",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2026-12-20",
+          "start": "19:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/jason-zhang-futurelive-since-1982-concert-tour-hong-kong"
+    },
+    {
+      "id": "ktsp-nbl-2026-27",
+      "title": "NBL 常規賽（香港金牛）",
+      "venue": "啟德體藝館",
+      "area": "啟德",
+      "category": "sport",
+      "shows": [
+        {
+          "date": "2026-12-21",
+          "start": null
+        },
+        {
+          "date": "2026-12-23",
+          "start": null
+        },
+        {
+          "date": "2026-12-26",
+          "start": null
+        },
+        {
+          "date": "2027-01-02",
+          "start": null
+        },
+        {
+          "date": "2027-01-05",
+          "start": null
+        },
+        {
+          "date": "2027-01-07",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/2026-2027-nbl-regular-season-game",
+      "note": "官網未列開賽時間"
+    },
+    {
+      "id": "ktsp-aaron-kwok-2627",
+      "title": "郭富城 ICONIC MOMENT 啟德跨年演唱會",
+      "venue": "啟德主場館",
+      "area": "啟德",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2026-12-31",
+          "start": "21:30"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/fwd-insurance-presents-aaron-kwok-iconic-moment-live-in-kai-tak-26-27"
+    },
+    {
+      "id": "ktsp-joey-yung-aura",
+      "title": "AURA 容祖兒演唱會",
+      "venue": "啟德主場館",
+      "area": "啟德",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-18",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-19",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-20",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-22",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-23",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-24",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/prudential-presents-aura-tour-joey-yung",
+      "note": "官網標題寫 1月18至20、22至24日，詳情段寫 18、19、22至24日，以標題為準"
+    },
+    {
+      "id": "ktsp-disney-on-ice-2027",
+      "title": "Disney On Ice: Let's Dance!",
+      "venue": "啟德體藝館",
+      "area": "啟德",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-29",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-30",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-31",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/disney-on-ice-presents-lets-dance",
+      "note": "另有日場，呢度只列最後一場"
+    },
+    {
+      "id": "ktsp-bts-arirang",
+      "title": "BTS WORLD TOUR 'ARIRANG'",
+      "venue": "啟德主場館",
+      "area": "啟德",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-03-04",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-03-06",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-03-07",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/bts-world-tour-arirang-in-hong-kong"
+    },
+    {
+      "id": "ktsp-hk-sevens-2027",
+      "title": "國泰/滙豐香港國際七人欖球賽",
+      "venue": "啟德主場館",
+      "area": "啟德",
+      "category": "sport",
+      "shows": [
+        {
+          "date": "2027-04-09",
+          "start": null
+        },
+        {
+          "date": "2027-04-10",
+          "start": null
+        },
+        {
+          "date": "2027-04-11",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/cathay-hsbc-hong-kong-sevens-2027",
+      "note": "官網未列每日完場時間"
+    },
+    {
+      "id": "ktsp-charlie-puth",
+      "title": "Charlie Puth - Whatever's Clever! World Tour",
+      "venue": "啟德體藝館",
+      "area": "啟德",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-04-21",
+          "start": "20:00"
+        },
+        {
+          "date": "2027-04-22",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/charlie-puth-whatevers-clever-world-tour-in-hong-kong"
+    },
+    {
+      "id": "ktsp-bruno-mars",
+      "title": "Bruno Mars - The Romantic Tour",
+      "venue": "啟德主場館",
+      "area": "啟德",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-05-07",
+          "start": null
+        },
+        {
+          "date": "2027-05-08",
+          "start": null
+        },
+        {
+          "date": "2027-05-11",
+          "start": null
+        },
+        {
+          "date": "2027-05-12",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/bruno-mars-the-romantic-tour",
+      "note": "官網未列開場時間"
+    },
+    {
+      "id": "ktsp-sammi-cheng-2027",
+      "title": "鄭秀文 You & Mi 演唱會（替補場次）",
+      "venue": "啟德主場館",
+      "area": "啟德",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-05-28",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-05-29",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-05-30",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/axa-presents-you-and-mi-sammi-cheng-live-at-hk-kai-tak-stadium-2026-asia-tour-finale"
+    }
+  ]
+}
