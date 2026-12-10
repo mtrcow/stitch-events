@@ -2,39 +2,42 @@
   "version": 1,
   "updated": "2026-12-10",
   "timezone": "Asia/Hong_Kong",
-  "note": "人手整理自各場館官方網站；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。",
+  "note": "人手整理自各場館官方網站（只抄活動名、日期、場地等基本資料）；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。",
   "events": [
     {
-      "id": "ktsp-wtt-finals-2026",
-      "title": "WTT香港總決賽2026",
-      "venue": "啟德體藝館",
-      "area": "啟德",
-      "category": "sport",
+      "id": "awe-gumayusi-fm",
+      "title": "GUMAYUSI <GUMA'S遊戲> Fan Meeting",
+      "venue": "亞博館 3號展館",
+      "area": "機場",
+      "category": "show",
       "shows": [
         {
-          "date": "2026-12-09",
-          "start": "18:00"
-        },
-        {
-          "date": "2026-12-10",
-          "start": "18:00"
-        },
-        {
-          "date": "2026-12-11",
-          "start": "18:00"
-        },
-        {
-          "date": "2026-12-12",
-          "start": "18:00"
-        },
-        {
-          "date": "2026-12-13",
-          "start": "20:00"
+          "date": "2026-12-19",
+          "start": null
         }
       ],
       "durationMin": null,
-      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/wtt-finals-hong-kong-2026",
-      "note": "每日另有日場（11:00／12:00），呢度只列最後一節開始時間"
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "gopark-yesung-10th",
+      "title": "YESUNG 10TH ANNIVERSARY TOUR",
+      "venue": "西沙 GO PARK 安盛創夢館",
+      "area": "西沙",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2026-12-19",
+          "start": "19:00"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "16:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.goparksaisha.hk/tc/happening-event/2026-yesung-10th-anniversary-tour-about-the-things-we-called-ordinary-in-hong-kong/"
     },
     {
       "id": "ktsp-jason-zhang-2026",
@@ -52,40 +55,24 @@
       "source": "https://kaitaksportspark.com.hk/tc/events-tickets/jason-zhang-futurelive-since-1982-concert-tour-hong-kong"
     },
     {
-      "id": "ktsp-nbl-2026-27",
-      "title": "NBL 常規賽（香港金牛）",
-      "venue": "啟德體藝館",
-      "area": "啟德",
-      "category": "sport",
+      "id": "awe-rainbow-gala-34",
+      "title": "Rainbow Gala HK 34 同人誌即賣會",
+      "venue": "亞博館 2、6及8號展館",
+      "area": "機場",
+      "category": "exhibition",
       "shows": [
         {
-          "date": "2026-12-21",
-          "start": null
-        },
-        {
-          "date": "2026-12-23",
+          "date": "2026-12-25",
           "start": null
         },
         {
           "date": "2026-12-26",
           "start": null
-        },
-        {
-          "date": "2027-01-02",
-          "start": null
-        },
-        {
-          "date": "2027-01-05",
-          "start": null
-        },
-        {
-          "date": "2027-01-07",
-          "start": null
         }
       ],
       "durationMin": null,
-      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/2026-2027-nbl-regular-season-game",
-      "note": "官網未列開賽時間"
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
     },
     {
       "id": "ktsp-aaron-kwok-2627",
@@ -105,6 +92,142 @@
       ],
       "durationMin": null,
       "source": "https://kaitaksportspark.com.hk/tc/events-tickets/fwd-insurance-presents-aaron-kwok-iconic-moment-live-in-kai-tak-26-27"
+    },
+    {
+      "id": "awe-qwer-2027",
+      "title": "QWER 2nd TOUR 香港站",
+      "venue": "亞博館 10號展館",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-02",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-mygo-9th",
+      "title": "MyGO!!!!! 9th LIVE 香港",
+      "venue": "亞博館 5、7及9號展館",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-03",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-hyrox-2027",
+      "title": "AIA HYROX 香港",
+      "venue": "亞博館 3、5–10號展館",
+      "area": "機場",
+      "category": "sport",
+      "shows": [
+        {
+          "date": "2027-01-07",
+          "start": null
+        },
+        {
+          "date": "2027-01-08",
+          "start": null
+        },
+        {
+          "date": "2027-01-09",
+          "start": null
+        },
+        {
+          "date": "2027-01-10",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-babymonster-choom",
+      "title": "BABYMONSTER WORLD TOUR [CHOOM]",
+      "venue": "亞博館 AsiaWorld-Arena",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-08",
+          "start": null
+        },
+        {
+          "date": "2027-01-09",
+          "start": null
+        },
+        {
+          "date": "2027-01-10",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-young-k-solo",
+      "title": "Young K Solo Tour",
+      "venue": "亞博館 3號展館",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-15",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-boynextdoor-knockon2",
+      "title": "BOYNEXTDOOR TOUR 'KNOCK ON Vol.2'",
+      "venue": "亞博館 AsiaWorld-Arena",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-16",
+          "start": null
+        },
+        {
+          "date": "2027-01-17",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-doh-kyungsoo-dayoff",
+      "title": "D.O. 都敬秀 CONCERT TOUR [DAY OFF]",
+      "venue": "亞博館 10號展館",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-16",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
     },
     {
       "id": "ktsp-joey-yung-aura",
@@ -143,6 +266,82 @@
       "note": "官網標題寫 1月18至20、22至24日，詳情段寫 18、19、22至24日，以標題為準"
     },
     {
+      "id": "awe-yoasobi-super-planet",
+      "title": "YOASOBI \"SUPER PLANET\" Live",
+      "venue": "亞博館 AsiaWorld-Arena",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-21",
+          "start": null
+        },
+        {
+          "date": "2027-01-22",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-milet-2027",
+      "title": "milet Asia Tour 2027",
+      "venue": "亞博館 AsiaWorld-Arena",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-24",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-westlife-25",
+      "title": "WESTLIFE 25: THE ANNIVERSARY WORLD TOUR",
+      "venue": "亞博館 AsiaWorld-Arena",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-27",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-longines-equestrian-2027",
+      "title": "浪琴香港國際馬術盛典 2027",
+      "venue": "亞博館 5號展館",
+      "area": "機場",
+      "category": "sport",
+      "shows": [
+        {
+          "date": "2027-01-29",
+          "start": null
+        },
+        {
+          "date": "2027-01-30",
+          "start": null
+        },
+        {
+          "date": "2027-01-31",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
       "id": "ktsp-disney-on-ice-2027",
       "title": "Disney On Ice: Let's Dance!",
       "venue": "啟德體藝館",
@@ -165,6 +364,78 @@
       "durationMin": null,
       "source": "https://kaitaksportspark.com.hk/tc/events-tickets/disney-on-ice-presents-lets-dance",
       "note": "另有日場，呢度只列最後一場"
+    },
+    {
+      "id": "awe-katseye-wildworld",
+      "title": "KATSEYE: THE WILDWORLD TOUR",
+      "venue": "亞博館 AsiaWorld-Arena",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-02-01",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-kyuhyun-continue",
+      "title": "KYUHYUN ASIA TOUR 'CONTINUE'",
+      "venue": "亞博館 10號展館",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-02-13",
+          "start": null
+        },
+        {
+          "date": "2027-02-14",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-nexz-1st",
+      "title": "NEXZ 1ST ASIA TOUR",
+      "venue": "亞博館 5號展館",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-02-14",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
+      "id": "awe-jeonghan-joshua",
+      "title": "JEONGHAN X JOSHUA [DREAMING]",
+      "venue": "亞博館 AsiaWorld-Arena",
+      "area": "機場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-02-20",
+          "start": null
+        },
+        {
+          "date": "2027-02-21",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
     },
     {
       "id": "ktsp-bts-arirang",
@@ -261,6 +532,22 @@
       "note": "官網未列開場時間"
     },
     {
+      "id": "awe-disturbed-2027",
+      "title": "Disturbed - The Sickness & the Greatest Hits",
+      "venue": "亞博館 10號展館",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-05-13",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
+    },
+    {
       "id": "ktsp-sammi-cheng-2027",
       "title": "鄭秀文 You & Mi 演唱會（替補場次）",
       "venue": "啟德主場館",
@@ -282,6 +569,22 @@
       ],
       "durationMin": null,
       "source": "https://kaitaksportspark.com.hk/tc/events-tickets/axa-presents-you-and-mi-sammi-cheng-live-at-hk-kai-tak-stadium-2026-asia-tour-finale"
+    },
+    {
+      "id": "awe-mika-nakashima-25",
+      "title": "中島美嘉25週年香港演唱會",
+      "venue": "亞博館 AsiaWorld-Arena",
+      "area": "機場",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-05-29",
+          "start": null
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/",
+      "note": "亞博官網未列開場時間"
     }
   ]
 }

@@ -21,3 +21,5 @@
 }
 ```
 `category`：concert / sport / show / exhibition。
+
+範圍：只收大型活動（約二千人以上）——啟德、亞博、西沙 GO PARK、西九等。紅館由 App 直接讀康文署開放數據；會展由每日自動程式讀取。
