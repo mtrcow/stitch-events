@@ -1,63 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-10T22:28:44.877+08:00",
+  "updated": "2026-12-14T09:00:07.176+08:00",
   "source": "https://www.hkcec.com/en/event-calendar",
   "events": [
-    {
-      "id": "hkcec-jma-hong-kong-international-jewelry-show-2026-12-10",
-      "title": "JMA Hong Kong International Jewelry Show",
-      "venue": "會展",
-      "area": "灣仔",
-      "category": "exhibition",
-      "access": "Trade and Public",
-      "startDate": "2026-12-10",
-      "endDate": "2026-12-13",
-      "source": "https://www.hkcec.com/en/event-calendar"
-    },
-    {
-      "id": "hkcec-amazing-toy-show-2026-2026-12-11",
-      "title": "Amazing Toy Show 2026",
-      "venue": "會展",
-      "area": "灣仔",
-      "category": "exhibition",
-      "access": "Public",
-      "startDate": "2026-12-11",
-      "endDate": "2026-12-13",
-      "source": "https://www.hkcec.com/en/event-calendar"
-    },
-    {
-      "id": "hkcec-chopchop-baby-kidsmas-carnival-and-baby-products-expo-2026-2026-12-11",
-      "title": "ChopChop Baby Kidsmas Carnival and Baby Products Expo 2026",
-      "venue": "會展",
-      "area": "灣仔",
-      "category": "exhibition",
-      "access": "Public",
-      "startDate": "2026-12-11",
-      "endDate": "2026-12-13",
-      "source": "https://www.hkcec.com/en/event-calendar"
-    },
-    {
-      "id": "hkcec-diving-resort-travel-expo-drt-show-hong-kong-2026-2026-12-11",
-      "title": "Diving & Resort Travel Expo (DRT SHOW Hong Kong 2026)",
-      "venue": "會展",
-      "area": "灣仔",
-      "category": "exhibition",
-      "access": "Public",
-      "startDate": "2026-12-11",
-      "endDate": "2026-12-13",
-      "source": "https://www.hkcec.com/en/event-calendar"
-    },
-    {
-      "id": "hkcec-the-124th-hong-kong-wedding-fair-2026-12-11",
-      "title": "The 124th Hong Kong Wedding Fair",
-      "venue": "會展",
-      "area": "灣仔",
-      "category": "exhibition",
-      "access": "Public",
-      "startDate": "2026-12-11",
-      "endDate": "2026-12-13",
-      "source": "https://www.hkcec.com/en/event-calendar"
-    },
     {
       "id": "hkcec-gerontech-and-innovation-expo-cum-summit-gies-2026-2026-12-17",
       "title": "Gerontech and Innovation Expo cum Summit (GIES) 2026",
