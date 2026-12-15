@@ -1,8 +1,19 @@
 {
   "version": 1,
-  "updated": "2026-12-14T09:00:07.176+08:00",
+  "updated": "2026-12-15T09:00:06.326+08:00",
   "source": "https://www.hkcec.com/en/event-calendar",
   "events": [
+    {
+      "id": "hkcec-hong-kong-illustration-and-creative-show-12-香港插畫及文創展12-2026-05-07",
+      "title": "Hong Kong Illustration and Creative Show 12 (香港插畫及文創展12)",
+      "venue": "會展",
+      "area": "灣仔",
+      "category": "exhibition",
+      "access": "Public",
+      "startDate": "2026-05-07",
+      "endDate": "2027-05-09",
+      "source": "https://www.hkcec.com/en/event-calendar"
+    },
     {
       "id": "hkcec-gerontech-and-innovation-expo-cum-summit-gies-2026-2026-12-17",
       "title": "Gerontech and Innovation Expo cum Summit (GIES) 2026",
