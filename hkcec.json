@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17T09:00:34.113+08:00",
+  "updated": "2026-12-19T09:00:07.483+08:00",
   "source": "https://www.hkcec.com/en/event-calendar",
   "events": [
     {
@@ -133,6 +133,17 @@
       "access": "By Registration",
       "startDate": "2027-01-26",
       "endDate": "2027-01-27",
+      "source": "https://www.hkcec.com/en/event-calendar"
+    },
+    {
+      "id": "hkcec-the-125th-hong-kong-wedding-fair-第125屆香港結婚節暨情人節婚纱展-2027-02-12",
+      "title": "The 125th Hong Kong Wedding Fair (第125屆香港結婚節暨情人節婚纱展)",
+      "venue": "會展",
+      "area": "灣仔",
+      "category": "exhibition",
+      "access": "Public",
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-14",
       "source": "https://www.hkcec.com/en/event-calendar"
     },
     {
