@@ -14,6 +14,25 @@ export const SAI_SHA_ORIGIN = 'https://www.goparksaisha.hk'
 const SAI_SHA_LIST = `${SAI_SHA_ORIGIN}/tc/happenings/`
 const SAI_SHA_SITEMAP = `${SAI_SHA_ORIGIN}/tc/happening-event-sitemap.xml`
 const SAI_SHA_RECENT_DAYS = 45
+// 城市售票網公開資料（data.gov.hk），每日一個檔；康文署節目資料用嚟補返邊個廳同節目長度。
+const urbtixUrl = date => `https://fs-open-1304240968.cos.ap-hongkong.myqcloud.com/prod/gprd/URBTIX_eventBatch_${date.replaceAll('-', '')}.xml`
+const LCSD_EVENTS = 'https://www.lcsd.gov.hk/datagovhk/event/events.xml'
+const LCSD_VENUES = 'https://www.lcsd.gov.hk/datagovhk/event/venues.xml'
+const URBTIX_AHEAD_DAYS = 45
+// halls：約六百座以上嘅表演廳；unlisted：康文署資料對唔到邊個廳時收唔收（收就會喺 note 註明）。
+const URBTIX_VENUES = {
+  香港文化中心: { area: '文化中心', halls: ['音樂廳', '大劇院'], unlisted: true },
+  香港大會堂: { area: '大會堂', halls: ['音樂廳'], unlisted: false },
+  東九文化中心: { area: '東九文化中心', halls: ['劇院'], unlisted: false },
+  西九文化區: { area: '西九', halls: [], unlisted: true },
+  高山劇場: { area: '高山劇場', halls: ['劇院', '新翼演藝廳'], unlisted: true },
+  沙田大會堂: { area: '沙田大會堂', halls: ['演奏廳'], unlisted: false },
+  荃灣大會堂: { area: '荃灣大會堂', halls: ['演奏廳'], unlisted: false },
+  屯門大會堂: { area: '屯門大會堂', halls: ['演奏廳'], unlisted: false },
+  元朗劇院: { area: '元朗劇院', halls: ['演藝廳'], unlisted: false },
+  葵青劇院: { area: '葵青劇院', halls: ['演藝廳'], unlisted: false },
+}
+const URBTIX_SKIP = /電影|展覽|天象|講座|工作坊|訓練班|其他$/
 const USER_AGENT = 'stitch-events bot (+https://github.com/mtrcow/stitch-events)'
 
 // 只收主場館同體藝館；聯賽常規賽等細型賽事唔收（同人手清單一致）。
@@ -413,6 +432,89 @@ export function parseSaiShaEvent(html, slug) {
   }
 }
 
+const xmlField = (xml, name) => plainText(xml.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1') ?? '')
+
+export function parseUrbtix(xml) {
+  return [...xml.matchAll(/<EVENT>([\s\S]*?)<\/EVENT>/g)].map(([, event]) => {
+    const category = name => xmlField(event.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1] ?? '', 'TC')
+    return {
+      code: xmlField(event, 'EVENT_CODE'),
+      title: xmlField(event, 'EVENT_TC'),
+      venue: xmlField(event, 'VENUE_TC'),
+      category: category('MAIN_CAT'),
+      subCategory: category('SUB_CAT'),
+      url: event.match(/<REFERENCE_LINK>(https:\/\/www\.urbtix\.hk\/event-detail\/\d+)</)?.[1] ?? 'https://www.urbtix.hk/',
+      times: [...new Set([...event.matchAll(/<PERFORMANCE_DATETIME>(\d{4}-\d{2}-\d{2} \d{2}:\d{2})/g)].map(match => match[1]))].sort(),
+    }
+  })
+}
+
+// 「演出全長約2小時30分鐘，包括中場休息15分鐘」→ 150；另加中場或者讀唔明就回傳 null。
+export function parseLcsdDuration(value) {
+  const text = value.normalize('NFKC').replace(/\s+/g, '')
+  if (/另[設加有]|不包括|至|[-–—~]|小時.*小時/.test(text)) return null
+  const match = text.match(/^(?:(?:節目|演出|音樂會|全劇|全場)?(?:全長|長度?)?(?:為|:)?)?(?:大?約)?長?(?:(\d+)小時)?(?:(\d+)分鐘?)?(?:$|[,，。、(（])/)
+  const total = match ? Number(match[1] ?? 0) * 60 + Number(match[2] ?? 0) : 0
+  return total >= 20 && total <= 360 ? total : null
+}
+
+// 康文署節目 →「場館|日期 時間」對應邊個廳、節目名同長度。
+export function parseLcsdHalls(eventsXml, venuesXml) {
+  const venues = new Map([...venuesXml.matchAll(/<venue id="(\d+)">([\s\S]*?)<\/venue>/g)].map(([, id, body]) => [id, xmlField(body, 'venuec')]))
+  const halls = new Map()
+  for (const [, event] of eventsXml.matchAll(/<event id="[^"]*">([\s\S]*?)<\/event>/g)) {
+    const place = venues.get(xmlField(event, 'venueid'))?.normalize('NFKC').match(/^(.+?)\s*\((.+)\)$/)
+    if (!place) continue
+    const entry = { hall: place[2], title: xmlField(event, 'titlec'), durationMin: parseLcsdDuration(xmlField(event, 'progtimec')) }
+    for (const [, day, month, year, time] of (xmlField(event, 'predateC') || xmlField(event, 'predatec')).normalize('NFKC')
+      .matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s*\([^)]*\))?\s+(\d{1,2}:\d{2})/g)) {
+      const date = validDate(year, month, day)
+      if (!date) continue
+      const key = `${place[1]}|${date} ${time.padStart(5, '0')}`
+      halls.set(key, [...(halls.get(key) ?? []), entry])
+    }
+  }
+  return halls
+}
+
+// 一個售票網節目 → 活動；細場、展覽、電影、一日三場以上嘅連續節目就回傳 null。
+export function buildUrbtixEvent(item, halls) {
+  const place = URBTIX_VENUES[item.venue]
+  if (!place || !item.code || !item.title || !item.times.length) return null
+  if (URBTIX_SKIP.test(item.category) || URBTIX_SKIP.test(item.subCategory) || /工作坊|講座/.test(item.title)) return null
+  const perDay = Map.groupBy(item.times, time => time.slice(0, 10))
+  if ([...perDay.values()].some(times => times.length > 2)) return null
+  const tokens = titleTokens(item.title)
+  // 同一場館同日同時間，節目名都要對得上先當係同一個節目；有幾個就揀最似嗰個。
+  const bare = title => title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+  const similarity = title => {
+    const [ours, theirs] = [bare(item.title), bare(title)]
+    if (theirs.length >= 3 && (ours.includes(theirs) || theirs.includes(ours))) return 1
+    const words = [...titleTokens(title)]
+    return words.length ? words.filter(token => tokens.has(token)).length / Math.min(words.length, tokens.size || 1) : 0
+  }
+  const matches = item.times.flatMap(time => {
+    const scored = (halls.get(`${item.venue}|${time}`) ?? []).map(entry => ({ ...entry, score: similarity(entry.title) }))
+    const best = Math.max(0, ...scored.map(entry => entry.score))
+    return best >= 0.2 ? scored.filter(entry => entry.score === best) : []
+  })
+  const names = [...new Set(matches.map(entry => entry.hall))]
+  const hall = names.length === 1 ? names[0] : null
+  if (hall ? !place.halls.includes(hall) : !place.unlisted) return null
+  const durations = [...new Set(matches.map(entry => entry.durationMin))]
+  return {
+    importKey: `urbtix:${item.code}`,
+    title: item.title,
+    venue: hall ? `${item.venue} ${hall}` : item.venue,
+    area: place.area,
+    category: item.category === '流行音樂會' ? 'concert' : 'show',
+    shows: item.times.map(time => ({ date: time.slice(0, 10), start: time.slice(11) === '00:00' || time.slice(11) === '23:59' ? null : time.slice(11) })),
+    durationMin: hall && durations.length === 1 ? durations[0] : null,
+    source: item.url,
+    ...(hall ? {} : { note: '官方資料未列明哪個廳，人數可能較少' }),
+  }
+}
+
 // 用嚟對返人手加過、但冇 importKey 嘅活動（例如 BABYMONSTER 兩邊寫法唔同）。
 const STOP_WORDS = new Set(['concert', 'tour', 'live', 'hong', 'kong', 'world', 'asia', 'the', 'and', 'presents',
   '2026', '2027', '2028', 'fan', 'meeting', '香港', '演唱', '唱會', '巡迴', '呈獻'])
@@ -428,7 +530,7 @@ function titleTokens(title) {
   return tokens
 }
 
-const venueGroup = event => /啟德/.test(`${event.venue} ${event.area}`) ? 'kaitak'
+const venueGroup = event => event.importKey?.startsWith('urbtix:') ? 'urbtix' : /啟德/.test(`${event.venue} ${event.area}`) ? 'kaitak'
   : /亞博|AsiaWorld/i.test(`${event.venue} ${event.area}`) ? 'awe'
     : /西沙|GO PARK/i.test(`${event.venue} ${event.area}`) ? 'saisha' : null
 const lastDate = event => event.shows.map(show => show.date).sort().at(-1) ?? ''
@@ -574,6 +676,32 @@ async function importSaiSha(load, today, log, existing) {
   return { events, unresolved }
 }
 
+const shiftDate = (date, days) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10)
+
+async function importUrbtix(load, today, log) {
+  let xml
+  // 朝早當日個檔可能未出，就用前一兩日嗰份。
+  for (const back of [0, 1, 2]) {
+    try {
+      xml = await load(urbtixUrl(shiftDate(today, -back)))
+      break
+    } catch (error) {
+      if (back === 2) throw error
+    }
+  }
+  const items = parseUrbtix(xml)
+  if (!items.length) throw new Error('URBTIX file has no events')
+  // 冇廳嘅資料就分唔到大場細場，所以康文署讀唔到就成個來源當失敗，保留舊清單。
+  const halls = parseLcsdHalls(await load(LCSD_EVENTS), await load(LCSD_VENUES))
+  if (!halls.size) throw new Error('LCSD programme data has no halls')
+  const until = shiftDate(today, URBTIX_AHEAD_DAYS)
+  const events = items
+    .map(item => ({ ...item, times: item.times.filter(time => time.slice(0, 10) >= today) }))
+    .filter(item => item.times[0]?.slice(0, 10) <= until)
+    .map(item => buildUrbtixEvent(item, halls)).filter(Boolean)
+  return { events, unresolved: new Set() }
+}
+
 const hkDate = now => new Date(now.getTime() + 8 * 3_600_000).toISOString().slice(0, 10)
 
 export async function updateVenues({
@@ -584,7 +712,7 @@ export async function updateVenues({
 } = {}) {
   const file = JSON.parse(await readFile(output, 'utf8'))
   const today = hkDate(now)
-  const importers = { kaitak: importKaiTak, awe: importAwe, saisha: importSaiSha }
+  const importers = { kaitak: importKaiTak, awe: importAwe, saisha: importSaiSha, urbtix: importUrbtix }
   const imported = []
   const okSources = new Set()
   const unresolvedKeys = new Set()
@@ -615,7 +743,7 @@ export async function updateVenues({
     const next = {
       ...file,
       updated: today,
-      note: '啟德主場館、啟德體藝館、亞博同西沙 GO PARK 嘅活動每日由程式讀取官方網站自動更新（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。',
+      note: '啟德主場館、啟德體藝館、亞博同西沙 GO PARK 嘅活動每日由程式讀取官方網站自動更新，文化中心、大會堂等表演場地讀取城市售票網同康文署公開資料（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。',
       events,
     }
     const temporary = new URL(`${output.href}.${process.pid}.tmp`)
@@ -632,7 +760,7 @@ export async function updateVenues({
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   try {
     const { counts, failures } = await updateVenues()
-    console.log(`events.json: Kai Tak ${counts.kaitak}, AsiaWorld-Expo ${counts.awe}, Sai Sha ${counts.saisha} current events`)
+    console.log(`events.json: Kai Tak ${counts.kaitak}, AsiaWorld-Expo ${counts.awe}, Sai Sha ${counts.saisha}, URBTIX halls ${counts.urbtix} current events`)
     for (const failure of failures) console.error(`FAILED: ${failure}`)
     if (failures.length) process.exitCode = 1
   } catch (error) {

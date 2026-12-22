@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 import {
   buildAweEvent, mergeEvents, parseAweDetail, parseAweList, parseAweListDates, parseChineseDates,
   parseKaiTakEvent, parseKaiTakSitemap, parseKaiTakTimes,
-  parseSaiShaEvent, parseSaiShaList, parseSaiShaSitemap, parseSaiShaTimes, updateVenues,
+  buildUrbtixEvent, parseLcsdDuration, parseLcsdHalls, parseSaiShaEvent, parseSaiShaList, parseSaiShaSitemap, parseSaiShaTimes, parseUrbtix, updateVenues,
 } from '../scripts/fetch-venues.mjs'
 
 const fixture = name => readFile(new URL(`./fixtures/${name}`, import.meta.url), 'utf8')
@@ -136,6 +136,64 @@ const hand = (id, venue, title, showDates, extra = {}) => ({
   shows: showDates.map(date => ({ date, start: null })), durationMin: null, source: 'https://example.com', ...extra,
 })
 
+// 按官方檔案格式砌嘅測試節目。
+const urbtixEvent = (code, title, venue, main, sub, times) => `<EVENT><EVENT_CODE>${code}</EVENT_CODE><EVENT_TC>${title}</EVENT_TC>
+  <REFERENCE_LINK>https://www.urbtix.hk/event-detail/1${code.length}</REFERENCE_LINK><CATEGORY><MAIN_CAT><EG>x</EG><TC>${main}</TC></MAIN_CAT><SUB_CAT><EG>x</EG><TC>${sub}</TC></SUB_CAT></CATEGORY>
+  <LOCATION><VENUE_TC>${venue}</VENUE_TC></LOCATION><PERFORMANCES>${times.map(time => `<PERFORMANCE><PERFORMANCE_DATETIME>${time}</PERFORMANCE_DATETIME></PERFORMANCE>`).join('')}</PERFORMANCES></EVENT>`
+const urbtixXml = `<BATCH><EVENTS>${[
+  urbtixEvent('BOOTS', '百老匯原版音樂劇《長靴皇后》', '東九文化中心', '戲劇', '音樂劇', ['2026-12-26 14:00', '2026-12-26 19:00']),
+  urbtixEvent('SMALL', '記憶之舟', '香港文化中心', '舞蹈', '現代舞', ['2027-01-08 20:00']),
+  urbtixEvent('NOHALL', '神秘音樂會', '香港文化中心', '音樂', '西樂團音樂', ['2027-01-09 20:00']),
+  urbtixEvent('NOHALL2', '同學會匯演', '沙田大會堂', '音樂', '西樂團音樂', ['2027-01-09 20:00']),
+  urbtixEvent('LOOP', '深空同遊', '東九文化中心', '跨媒體藝術', '多媒體', ['2027-01-09 11:00', '2027-01-09 13:00', '2027-01-09 15:00']),
+  urbtixEvent('FILM', '電影節', '西九文化區', '電影', '電影', ['2027-01-09 20:00']),
+  urbtixEvent('HKC', '紅館演唱會', '香港體育館', '流行音樂會', '流行音樂會', ['2026-12-26 20:15']),
+  urbtixEvent('FAR', '春季大歌劇', '香港文化中心', '音樂', '歌劇', ['2027-04-09 20:00']),
+].join('')}</EVENTS></BATCH>`
+const lcsdVenues = '<venues><venue id="1"><venuec><![CDATA[東九文化中心 (劇院)]]></venuec></venue><venue id="2"><venuec><![CDATA[東九文化中心 (樂館)]]></venuec></venue><venue id="3"><venuec><![CDATA[香港文化中心 (劇場)]]></venuec></venue></venues>'
+const lcsdEvent = (id, title, venue, date, length) => `<event id="${id}"><titlec><![CDATA[${title}]]></titlec><predateC><![CDATA[${date}]]></predateC><progtimec><![CDATA[${length}]]></progtimec><venueid><![CDATA[${venue}]]></venueid></event>`
+const lcsdEvents = `<events>${[
+  lcsdEvent(1, '《長靴皇后》', 1, '26/12/2026(六) 14:00,\n26/12/2026(六) 19:00', '演出長約2小時30分鐘，包括一節中場休息'),
+  lcsdEvent(2, '爵士音樂劇場', 2, '26/12/2026(六) 19:00', '1小時'),
+  lcsdEvent(3, '記憶之舟', 3, '8/1/2027(五) 20:00', '不適用'),
+].join('')}</events>`
+
+test('URBTIX: keeps large halls, adds hall and length, skips small or continuous programmes', () => {
+  const halls = parseLcsdHalls(lcsdEvents, lcsdVenues)
+  const built = Object.fromEntries(parseUrbtix(urbtixXml).map(item => [item.code, buildUrbtixEvent(item, halls)]))
+  assert.deepEqual(built.BOOTS, {
+    importKey: 'urbtix:BOOTS', title: '百老匯原版音樂劇《長靴皇后》', venue: '東九文化中心 劇院', area: '東九文化中心', category: 'show',
+    shows: [{ date: '2026-12-26', start: '14:00' }, { date: '2026-12-26', start: '19:00' }], durationMin: 150,
+    source: 'https://www.urbtix.hk/event-detail/15',
+  })
+  assert.equal(built.NOHALL.venue, '香港文化中心')
+  assert.match(built.NOHALL.note, /未列明哪個廳/)
+  for (const code of ['SMALL', 'NOHALL2', 'LOOP', 'FILM', 'HKC']) assert.equal(built[code], null, code)
+})
+
+test('reads LCSD programme lengths without guessing', () => {
+  for (const [text, expected] of [['大約3小時15分鐘', 195], ['3小時00分鐘', 180], ['演出全長約60分鐘，不設中場休息', 60],
+    ['音樂會約長2小時，包括15分鐘之中場休息', 120], ['節目約長1小時45分鐘', 105], ['3 小時 30 分', 210], ['不適用', null], ['', null],
+    ['約2小時，另設中場休息', null], ['2至3小時', null], ['3 小時 30 分 (14:15), 3 小時 45 分 (17:15)', null], ['每場工作坊長約1小時。', null]]) {
+    assert.equal(parseLcsdDuration(text), expected, text)
+  }
+})
+
+test('URBTIX: uses the previous day file, limits the window, keeps old entries when down', async t => {
+  const run = async (events, options) => {
+    const output = await eventsFile(t, events)
+    const result = await updateVenues({ output, load: fakeSite(options), now: new Date('2026-12-21T00:00:00Z'), log: () => {} })
+    return { result, keys: JSON.parse(await readFile(output, 'utf8')).events.map(event => event.importKey).filter(key => key?.startsWith('urbtix:')) }
+  }
+  const normal = await run([])
+  assert.deepEqual(normal.result.failures, [])
+  assert.deepEqual(normal.keys, ['urbtix:BOOTS', 'urbtix:NOHALL'])
+  const old = hand('urbtix-old', '香港文化中心 音樂廳', 'Old', ['2027-01-03'], { importKey: 'urbtix:OLD' })
+  const down = await run([old], { urbtixDown: true })
+  assert.equal(down.result.failures.length, 1)
+  assert.deepEqual(down.keys, ['urbtix:OLD'])
+})
+
 test('reads Sai Sha start times in every official wording', () => {
   const read = (...lines) => { const result = parseSaiShaTimes(lines); return result && [...result.starts] }
   assert.deepEqual(read('2026.11.22 (星期日)', '18:00'), [['2026-11-22', '18:00']])
@@ -237,11 +295,17 @@ async function eventsFile(t, events) {
   return output
 }
 
-function fakeSite({ kaiTakDown = false, aweDown = false, saiShaDown = false, saiShaEmpty = false } = {}) {
+function fakeSite({ kaiTakDown = false, aweDown = false, urbtixDown = false, saiShaDown = false, saiShaEmpty = false } = {}) {
   const detail = { 25540: mirror, 27728: hyrox, 25039: rainbow, 26517: babymonster }
   const kaiTak = { [slugs.disney]: disney, [slugs.aaronKwok]: aaronKwok, [slugs.nbl]: nbl, [slugs.brunoMars]: brunoMars }
   const saiSha = { [slugs.mallShow]: mallShow, ...(saiShaEmpty ? {} : { [slugs.yesung]: yesung }) }
   return async url => {
+    if (url.includes('URBTIX')) {
+      // 當日個檔未出，要識用前一日嗰份。
+      if (urbtixDown || !/_202612(?:17|20)\.xml$/.test(url)) throw new Error('HTTP 404')
+      return urbtixXml
+    }
+    if (url.includes('lcsd.gov.hk')) return url.endsWith('venues.xml') ? lcsdVenues : lcsdEvents
     if (url.includes('goparksaisha')) {
       if (saiShaDown) throw new Error('HTTP 503')
       const link = slug => `https://www.goparksaisha.hk/tc/happening-event/${slug}/`
@@ -305,8 +369,8 @@ test('keeps existing entries when a site is down and reports the failure', async
 test('refuses a result far smaller than the current list', async t => {
   const many = Array.from({ length: 100 }, (_, index) => hand(`awe-${index}`, '亞博館 3號展館', `Show ${index}`, ['2027-03-01'], { importKey: `awe:x${index}` }))
   const output = await eventsFile(t, many)
-  const result = await updateVenues({ output, load: fakeSite({ kaiTakDown: true }), now: new Date('2026-12-21T00:00:00Z'), log: () => {} })
-  assert.equal(result.failures.length, 2)
+  const result = await updateVenues({ output, load: fakeSite({ kaiTakDown: true, urbtixDown: true }), now: new Date('2026-12-21T00:00:00Z'), log: () => {} })
+  assert.equal(result.failures.length, 3)
   assert.match(result.failures[1], /awe safety check failed/)
   assert.equal(JSON.parse(await readFile(output, 'utf8')).events.length, 100)
 })

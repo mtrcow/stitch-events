@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "timezone": "Asia/Hong_Kong",
-  "note": "啟德主場館、啟德體藝館同亞博嘅活動每日由程式讀取官方網站自動更新（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。",
+  "note": "啟德主場館、啟德體藝館、亞博同西沙 GO PARK 嘅活動每日由程式讀取官方網站自動更新，文化中心、大會堂等表演場地讀取城市售票網同康文署公開資料（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。",
   "events": [
     {
       "id": "awe-mirror-live-in-hong-kong-2026",
@@ -73,6 +73,194 @@
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/mirror-live-in-hong-kong-2026/?event_type=Concert&ebmsid=25540"
     },
     {
+      "id": "urbtix-HR26KYT1",
+      "importKey": "urbtix:HR26KYT1",
+      "title": "金玉堂劇團 杜鵑山及精選粵劇折子戲",
+      "venue": "沙田大會堂 演奏廳",
+      "area": "沙田大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-22",
+          "start": "19:15"
+        },
+        {
+          "date": "2026-12-23",
+          "start": "19:15"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/15808"
+    },
+    {
+      "id": "urbtix-HK26PA26",
+      "importKey": "urbtix:HK26PA26",
+      "title": "香港管弦樂團：中國工商銀行﹝亞洲﹞榮譽呈獻：節慶華彩：張貝芝的夢幻聖誕樂章",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-22",
+          "start": "19:30"
+        },
+        {
+          "date": "2026-12-23",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 135,
+      "source": "https://www.urbtix.hk/event-detail/15027"
+    },
+    {
+      "id": "urbtix-HU26NUT",
+      "importKey": "urbtix:HU26NUT",
+      "title": "香港芭蕾舞團 : 恒基兆業地產榮譽呈獻《胡桃夾子》：香港聖誕之旅",
+      "venue": "香港文化中心 大劇院",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-22",
+          "start": "19:30"
+        },
+        {
+          "date": "2026-12-23",
+          "start": "19:30"
+        },
+        {
+          "date": "2026-12-24",
+          "start": "14:30"
+        },
+        {
+          "date": "2026-12-24",
+          "start": "19:30"
+        },
+        {
+          "date": "2026-12-25",
+          "start": "14:30"
+        },
+        {
+          "date": "2026-12-25",
+          "start": "19:30"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "14:30"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "19:30"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "14:30"
+        }
+      ],
+      "durationMin": 125,
+      "source": "https://www.urbtix.hk/event-detail/15636"
+    },
+    {
+      "id": "urbtix-HU26KBOOTS",
+      "importKey": "urbtix:HU26KBOOTS",
+      "title": "百老匯原版音樂劇《長靴皇后》",
+      "venue": "東九文化中心 劇院",
+      "area": "東九文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-24",
+          "start": "19:00"
+        },
+        {
+          "date": "2026-12-25",
+          "start": "19:00"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "14:00"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "19:00"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "14:00"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "19:00"
+        },
+        {
+          "date": "2026-12-29",
+          "start": "19:00"
+        },
+        {
+          "date": "2026-12-30",
+          "start": "19:00"
+        },
+        {
+          "date": "2026-12-31",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "14:00"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "14:00"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "14:00"
+        }
+      ],
+      "durationMin": 150,
+      "source": "https://www.urbtix.hk/event-detail/15901"
+    },
+    {
+      "id": "urbtix-HR26KYT2",
+      "importKey": "urbtix:HR26KYT2",
+      "title": "金玉堂劇團 紂王與妲己",
+      "venue": "沙田大會堂 演奏廳",
+      "area": "沙田大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-24",
+          "start": "19:15"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/15812"
+    },
+    {
+      "id": "urbtix-HU26FOUR",
+      "importKey": "urbtix:HU26FOUR",
+      "title": "《四季．璀璨聖誕》",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-25",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15951"
+    },
+    {
       "id": "awe-rainbow-gala-34",
       "importKey": "awe:25039",
       "title": "Rainbow Gala HK 34 同人誌即賣會",
@@ -91,6 +279,278 @@
       ],
       "durationMin": 420,
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/rainbow-gala-34/?event_type=Exhibition&ebmsid=25039"
+    },
+    {
+      "id": "urbtix-LK26SD",
+      "importKey": "urbtix:LK26SD",
+      "title": "春天實驗劇團《好姐賣粉果》－屯門大會堂場地伙伴計劃",
+      "venue": "屯門大會堂 演奏廳",
+      "area": "屯門大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-25",
+          "start": "15:00"
+        },
+        {
+          "date": "2026-12-25",
+          "start": "20:00"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "15:00"
+        }
+      ],
+      "durationMin": 125,
+      "source": "https://www.urbtix.hk/event-detail/15694"
+    },
+    {
+      "id": "urbtix-HR26PIPAH",
+      "importKey": "urbtix:HR26PIPAH",
+      "title": "鳳琶和鳴 - 香港琵琶學會成立音樂會",
+      "venue": "荃灣大會堂 演奏廳",
+      "area": "荃灣大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-25",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15939"
+    },
+    {
+      "id": "urbtix-HR26SFWD",
+      "importKey": "urbtix:HR26SFWD",
+      "title": "SF管樂推廣音樂會I — 管の魔法",
+      "venue": "荃灣大會堂 演奏廳",
+      "area": "荃灣大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-26",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15674"
+    },
+    {
+      "id": "urbtix-HU26WINT",
+      "importKey": "urbtix:HU26WINT",
+      "title": "冬日交響",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-26",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15747"
+    },
+    {
+      "id": "urbtix-LK26MEN",
+      "importKey": "urbtix:LK26MEN",
+      "title": "春天實驗劇團 音樂劇《唐山小兄》－屯門大會堂場地伙伴計劃",
+      "venue": "屯門大會堂 演奏廳",
+      "area": "屯門大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-26",
+          "start": "20:00"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "14:00"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "17:00"
+        }
+      ],
+      "durationMin": 90,
+      "source": "https://www.urbtix.hk/event-detail/15695"
+    },
+    {
+      "id": "urbtix-HU26COASA",
+      "importKey": "urbtix:HU26COASA",
+      "title": "粵劇戲曲研習協會-任白龍梅戲曲情",
+      "venue": "高山劇場 新翼演藝廳",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-26",
+          "start": "19:15"
+        }
+      ],
+      "durationMin": 195,
+      "source": "https://www.urbtix.hk/event-detail/15947"
+    },
+    {
+      "id": "urbtix-HR26STAP",
+      "importKey": "urbtix:HR26STAP",
+      "title": "耀梁昇粵劇團創團呈獻 粵劇演出",
+      "venue": "沙田大會堂 演奏廳",
+      "area": "沙田大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-26",
+          "start": "19:15"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "19:15"
+        },
+        {
+          "date": "2026-12-28",
+          "start": "19:15"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/15753"
+    },
+    {
+      "id": "urbtix-HU26PACC",
+      "importKey": "urbtix:HU26PACC",
+      "title": "Pro Arte 聖誕音樂會 - 聖誕樂繪",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-27",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15825"
+    },
+    {
+      "id": "urbtix-HR26DA",
+      "importKey": "urbtix:HR26DA",
+      "title": "Welcome to Dance in Attitude",
+      "venue": "元朗劇院 演藝廳",
+      "area": "元朗劇院",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-27",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15900"
+    },
+    {
+      "id": "urbtix-HU26SUAW2",
+      "importKey": "urbtix:HU26SUAW2",
+      "title": "梓銣藝敍天-兒童及青少年粵劇折子戲匯演",
+      "venue": "高山劇場 新翼演藝廳",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-27",
+          "start": "14:15"
+        }
+      ],
+      "durationMin": 195,
+      "source": "https://www.urbtix.hk/event-detail/15919"
+    },
+    {
+      "id": "urbtix-HR26YWCA2",
+      "importKey": "urbtix:HR26YWCA2",
+      "title": "浴火鳳凰 - 盧思泓與香港女青中樂團",
+      "venue": "荃灣大會堂 演奏廳",
+      "area": "荃灣大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-27",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15871"
+    },
+    {
+      "id": "urbtix-HK26PA27",
+      "importKey": "urbtix:HK26PA27",
+      "title": "香港管弦樂團：中國人壽（海外）榮譽呈獻：新年音樂會：愛與再會",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-29",
+          "start": "19:30"
+        },
+        {
+          "date": "2026-12-30",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 115,
+      "source": "https://www.urbtix.hk/event-detail/15028"
+    },
+    {
+      "id": "urbtix-HU26SUMI",
+      "importKey": "urbtix:HU26SUMI",
+      "title": "志德如瑜景敏明輝",
+      "venue": "高山劇場 新翼演藝廳",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-30",
+          "start": "19:15"
+        }
+      ],
+      "durationMin": 195,
+      "source": "https://www.urbtix.hk/event-detail/16033"
+    },
+    {
+      "id": "urbtix-HR26BCWL",
+      "importKey": "urbtix:HR26BCWL",
+      "title": "新編粵劇〈慈航普渡觀世音〉",
+      "venue": "沙田大會堂 演奏廳",
+      "area": "沙田大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-30",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15819"
+    },
+    {
+      "id": "urbtix-LK26RC",
+      "importKey": "urbtix:LK26RC",
+      "title": "春天戲曲發展 粵劇《荷池影美》及《折子戲精選》－屯門大會堂場地夥伴計劃",
+      "venue": "屯門大會堂 演奏廳",
+      "area": "屯門大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-31",
+          "start": "19:15"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "13:45"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/15835"
     },
     {
       "id": "ktsp-aaron-kwok-2627",
@@ -129,6 +589,50 @@
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/usca-2026/?event_type=Concert&ebmsid=25095"
     },
     {
+      "id": "urbtix-HU27SKY",
+      "importKey": "urbtix:HU27SKY",
+      "title": "新群英劇藝社: 端鳳鳴劇團 粵劇演出",
+      "venue": "高山劇場 新翼演藝廳",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-01",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/15955"
+    },
+    {
+      "id": "urbtix-HR27NANA",
+      "importKey": "urbtix:HR27NANA",
+      "title": "鑼鼓喧天．藝萃元朗 — 唐滌生名劇選 《洛神》《帝女花》《再世紅梅記》",
+      "venue": "元朗劇院 演藝廳",
+      "area": "元朗劇院",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-01",
+          "start": "19:15"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "14:15"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "14:15"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15803"
+    },
+    {
       "id": "awe-qwer-2027",
       "importKey": "awe:27441",
       "title": "QWER 2nd TOUR 香港站",
@@ -145,6 +649,58 @@
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/2026-2027-qwer-world-tour-in-hong-kong/?event_type=Concert&ebmsid=27441"
     },
     {
+      "id": "urbtix-HU27SKY2",
+      "importKey": "urbtix:HU27SKY2",
+      "title": "新群英劇藝社: 端鳳鳴劇團-折子戲專場",
+      "venue": "高山劇場 新翼演藝廳",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-02",
+          "start": "14:15"
+        }
+      ],
+      "durationMin": 195,
+      "source": "https://www.urbtix.hk/event-detail/15956"
+    },
+    {
+      "id": "urbtix-LK27SPR",
+      "importKey": "urbtix:LK27SPR",
+      "title": "春天戲曲發展 粵劇《春草闖堂》－屯門大會堂場地伙伴計劃",
+      "venue": "屯門大會堂 演奏廳",
+      "area": "屯門大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-02",
+          "start": "15:00"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "14:00"
+        }
+      ],
+      "durationMin": 135,
+      "source": "https://www.urbtix.hk/event-detail/15696"
+    },
+    {
+      "id": "urbtix-HR27AMG",
+      "importKey": "urbtix:HR27AMG",
+      "title": "AMG安柏冠名贊助路向無界同聲35周年演唱會",
+      "venue": "荃灣大會堂 演奏廳",
+      "area": "荃灣大會堂",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-03",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15950"
+    },
+    {
       "id": "awe-mygo-9th",
       "importKey": "awe:27654",
       "title": "MyGO!!!!! 9th LIVE 香港",
@@ -159,6 +715,90 @@
       ],
       "durationMin": null,
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/mygo!!!!!-live-in-hong-kong-2027/?event_type=Concert&ebmsid=27654"
+    },
+    {
+      "id": "urbtix-HR27STCA",
+      "importKey": "urbtix:HR27STCA",
+      "title": "百味廚房 — 沙田節 ‧ 沙田合唱團周年演唱會2026",
+      "venue": "沙田大會堂 演奏廳",
+      "area": "沙田大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-03",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 150,
+      "source": "https://www.urbtix.hk/event-detail/15907"
+    },
+    {
+      "id": "urbtix-LC27YSOAC",
+      "importKey": "urbtix:LC27YSOAC",
+      "title": "香港青年交響樂團周年音樂會",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-03",
+          "start": "15:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15998"
+    },
+    {
+      "id": "urbtix-HU27DOD1",
+      "importKey": "urbtix:HU27DOD1",
+      "title": "金紫荊劇團 粵劇演出",
+      "venue": "香港文化中心 大劇院",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-06",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-07",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-08",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-09",
+          "start": "13:45"
+        },
+        {
+          "date": "2027-01-09",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-10",
+          "start": "13:45"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15889"
+    },
+    {
+      "id": "urbtix-HK27PA01",
+      "importKey": "urbtix:HK27PA01",
+      "title": "香港管弦樂團：太古輕鬆樂聚系列：杜博斯與魔幻的萊格管風琴",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-06",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 105,
+      "source": "https://www.urbtix.hk/event-detail/15029"
     },
     {
       "id": "awe-hyrox-2027",
@@ -212,6 +852,142 @@
       ],
       "durationMin": null,
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/2027-babymonster-tour-in-hong-kong/?event_type=Concert&ebmsid=26517"
+    },
+    {
+      "id": "urbtix-HU27NYCC",
+      "importKey": "urbtix:HU27NYCC",
+      "title": "新年合唱音樂會",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-10",
+          "start": "19:45"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15980"
+    },
+    {
+      "id": "urbtix-HU27DOD2",
+      "importKey": "urbtix:HU27DOD2",
+      "title": "第四屆粵劇金紫荊頒獎典禮暨折子戲匯演",
+      "venue": "香港文化中心 大劇院",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-10",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15890"
+    },
+    {
+      "id": "urbtix-HU27UTSAQ",
+      "importKey": "urbtix:HU27UTSAQ",
+      "title": "香港話劇團×新青年劇團︰《後阿Q正傳》",
+      "venue": "東九文化中心 劇院",
+      "area": "東九文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-10",
+          "start": "19:45"
+        },
+        {
+          "date": "2027-01-11",
+          "start": "19:45"
+        },
+        {
+          "date": "2027-01-14",
+          "start": "19:45"
+        },
+        {
+          "date": "2027-01-15",
+          "start": "19:45"
+        },
+        {
+          "date": "2027-01-16",
+          "start": "14:45"
+        },
+        {
+          "date": "2027-01-17",
+          "start": "14:45"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15961"
+    },
+    {
+      "id": "urbtix-HU27RAY",
+      "importKey": "urbtix:HU27RAY",
+      "title": "楊習禮鋼琴演奏會",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-11",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": 100,
+      "source": "https://www.urbtix.hk/event-detail/15886"
+    },
+    {
+      "id": "urbtix-HK27PA23",
+      "importKey": "urbtix:HK27PA23",
+      "title": "香港管弦樂團：恒基兆業地產榮譽呈獻：郎朗鋼琴獨奏會",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-13",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 120,
+      "source": "https://www.urbtix.hk/event-detail/15834"
+    },
+    {
+      "id": "urbtix-HU27JOE",
+      "importKey": "urbtix:HU27JOE",
+      "title": "Joe Junior 樂壇六十載鑽禧演唱會 (香港大會堂)",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-01-14",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 150,
+      "source": "https://www.urbtix.hk/event-detail/15780"
+    },
+    {
+      "id": "urbtix-HK27PA02",
+      "importKey": "urbtix:HK27PA02",
+      "title": "香港管弦樂團：貝托祺的布魯赫納七",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-14",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-15",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 130,
+      "source": "https://www.urbtix.hk/event-detail/15030"
     },
     {
       "id": "awe-young-k-solo",
@@ -278,6 +1054,74 @@
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/grand-sale-bazaar-(1)/?event_type=Exhibition&ebmsid=26906"
     },
     {
+      "id": "urbtix-HK27KFA",
+      "importKey": "urbtix:HK27KFA",
+      "title": "滙豐保險承諾呈獻 香港舞蹈團大型舞劇《武道》––李小龍的有法與無限",
+      "venue": "香港文化中心 大劇院",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-15",
+          "start": "19:45"
+        },
+        {
+          "date": "2027-01-16",
+          "start": "15:00"
+        },
+        {
+          "date": "2027-01-16",
+          "start": "19:45"
+        },
+        {
+          "date": "2027-01-17",
+          "start": "15:00"
+        },
+        {
+          "date": "2027-01-17",
+          "start": "19:45"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15856"
+    },
+    {
+      "id": "urbtix-HU27CO01",
+      "importKey": "urbtix:HU27CO01",
+      "title": "香港中樂團：胡司令與掌門人",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-15",
+          "start": "20:00"
+        },
+        {
+          "date": "2027-01-16",
+          "start": "17:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15750"
+    },
+    {
+      "id": "urbtix-LJ27YR1",
+      "importKey": "urbtix:LJ27YR1",
+      "title": "《黃河 · 梁祝》音樂會 (荃灣大會堂)",
+      "venue": "荃灣大會堂 演奏廳",
+      "area": "荃灣大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-16",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": 90,
+      "source": "https://www.urbtix.hk/event-detail/15990"
+    },
+    {
       "id": "awe-boynextdoor-knockon2",
       "importKey": "awe:26244",
       "title": "BOYNEXTDOOR TOUR 'KNOCK ON Vol.2'",
@@ -312,6 +1156,38 @@
       ],
       "durationMin": null,
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/do-kyung-soo-concert-tour-in-hong-kong-2027/?event_type=Concert&ebmsid=27185"
+    },
+    {
+      "id": "urbtix-HU27SMOT",
+      "importKey": "urbtix:HU27SMOT",
+      "title": "任白名劇耀高山 蝶影紅梨記",
+      "venue": "高山劇場 劇院",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-16",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/16034"
+    },
+    {
+      "id": "urbtix-LJ27YR2",
+      "importKey": "urbtix:LJ27YR2",
+      "title": "《黃河 · 梁祝》音樂會 (元朗劇院)",
+      "venue": "元朗劇院 演藝廳",
+      "area": "元朗劇院",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-17",
+          "start": "15:00"
+        }
+      ],
+      "durationMin": 90,
+      "source": "https://www.urbtix.hk/event-detail/16006"
     },
     {
       "id": "ktsp-joey-yung-aura",
@@ -350,6 +1226,22 @@
       "source": "https://kaitaksportspark.com.hk/tc/events-tickets/prudential-presents-aura-tour-joey-yung"
     },
     {
+      "id": "urbtix-HU27SUNN",
+      "importKey": "urbtix:HU27SUNN",
+      "title": "艷陽天粵劇坊—玉簪記",
+      "venue": "高山劇場 劇院",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-18",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/15958"
+    },
+    {
       "id": "awe-yoasobi-super-planet",
       "importKey": "awe:27683",
       "title": "YOASOBI \"SUPER PLANET\" Live",
@@ -370,6 +1262,46 @@
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/yoasobi-live-in-hong-kong-2027/?event_type=Concert&ebmsid=27683"
     },
     {
+      "id": "urbtix-HU27DDTY",
+      "importKey": "urbtix:HU27DDTY",
+      "title": "「國風國韻飄香江」中國歌劇舞劇院《垂虹別意．唐寅》",
+      "venue": "香港文化中心 大劇院",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-22",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-23",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15817"
+    },
+    {
+      "id": "urbtix-HU27KMLU",
+      "importKey": "urbtix:HU27KMLU",
+      "title": "劍麟粵劇團 玉珮牽情",
+      "venue": "高山劇場 新翼演藝廳",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-23",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-24",
+          "start": "14:30"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/15933"
+    },
+    {
       "id": "awe-milet-2027",
       "importKey": "awe:26120",
       "title": "milet Asia Tour 2027",
@@ -386,6 +1318,22 @@
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/jpop-concert-(m)/?event_type=Concert&ebmsid=26120"
     },
     {
+      "id": "urbtix-HK27PA03",
+      "importKey": "urbtix:HK27PA03",
+      "title": "香港管弦樂團：渣打環球私人銀行榮譽呈獻：馬友友的艾爾加",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-25",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 100,
+      "source": "https://www.urbtix.hk/event-detail/15042"
+    },
+    {
       "id": "awe-westlife-25",
       "importKey": "awe:24862",
       "title": "WESTLIFE 25: THE ANNIVERSARY WORLD TOUR",
@@ -400,6 +1348,98 @@
       ],
       "durationMin": null,
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/westlife-live-in-hong-kong-2027/?event_type=Concert&ebmsid=24862"
+    },
+    {
+      "id": "urbtix-HK27SF02",
+      "importKey": "urbtix:HK27SF02",
+      "title": "香港小交響樂團 — 第三屆香港國際指揮大賽（初賽）",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-27",
+          "start": "10:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15953"
+    },
+    {
+      "id": "urbtix-HU27YAW",
+      "importKey": "urbtix:HU27YAW",
+      "title": "如雅藝苑工作室—志逸良宵‧美濤粵劇團 粵劇演出",
+      "venue": "高山劇場 劇院",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-28",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-29",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-30",
+          "start": "13:45"
+        },
+        {
+          "date": "2027-01-30",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/16004"
+    },
+    {
+      "id": "urbtix-HK27SF03",
+      "importKey": "urbtix:HK27SF03",
+      "title": "香港小交響樂團 — 第三屆香港國際指揮大賽（準決賽首日）",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-28",
+          "start": "10:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15959"
+    },
+    {
+      "id": "urbtix-LC27WCEK",
+      "importKey": "urbtix:LC27WCEK",
+      "title": "「再遇灣區．精品巡禮」系列：深圳歌劇舞劇院 — 舞劇《詠春》",
+      "venue": "東九文化中心 劇院",
+      "area": "東九文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-29",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-30",
+          "start": "14:30"
+        },
+        {
+          "date": "2027-01-30",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-31",
+          "start": "14:30"
+        },
+        {
+          "date": "2027-01-31",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 120,
+      "source": "https://www.urbtix.hk/event-detail/15904"
     },
     {
       "id": "ktsp-disney-on-ice-2027",
@@ -452,6 +1492,98 @@
       "note": "另有較早場次，呢度只列每日最後一場"
     },
     {
+      "id": "urbtix-HK27SF04",
+      "importKey": "urbtix:HK27SF04",
+      "title": "香港小交響樂團 — 第三屆香港國際指揮大賽（準決賽次日）",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-29",
+          "start": "10:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15960"
+    },
+    {
+      "id": "urbtix-HK27PA04",
+      "importKey": "urbtix:HK27PA04",
+      "title": "香港管弦樂團：格拉斯與約翰．亞當斯生日快樂",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-29",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 125,
+      "source": "https://www.urbtix.hk/event-detail/15031"
+    },
+    {
+      "id": "urbtix-HR27LCPH",
+      "importKey": "urbtix:HR27LCPH",
+      "title": "香港芭蕾舞團：海盜：破浪英雄！",
+      "venue": "屯門大會堂 演奏廳",
+      "area": "屯門大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-29",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-30",
+          "start": "14:30"
+        },
+        {
+          "date": "2027-01-30",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-31",
+          "start": "14:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15973"
+    },
+    {
+      "id": "urbtix-HU27BL",
+      "importKey": "urbtix:HU27BL",
+      "title": "寶莉師友獻真情",
+      "venue": "高山劇場 劇院",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-31",
+          "start": "14:15"
+        }
+      ],
+      "durationMin": 195,
+      "source": "https://www.urbtix.hk/event-detail/16077"
+    },
+    {
+      "id": "urbtix-HK27SF05",
+      "importKey": "urbtix:HK27SF05",
+      "title": "香港小交響樂團 — 第三屆香港國際指揮大賽（決賽）",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-31",
+          "start": "13:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15962"
+    },
+    {
       "id": "awe-katseye-wildworld",
       "importKey": "awe:27800",
       "title": "KATSEYE: THE WILDWORLD TOUR",
@@ -466,6 +1598,22 @@
       ],
       "durationMin": null,
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/katseye-concert-tour-in-hong-kong-2027/?event_type=Concert&ebmsid=27800"
+    },
+    {
+      "id": "urbtix-HK27PA05",
+      "importKey": "urbtix:HK27PA05",
+      "title": "香港管弦樂團：送馬迎羊新春盛會",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-02-03",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 85,
+      "source": "https://www.urbtix.hk/event-detail/15032"
     },
     {
       "id": "awe-kyuhyun-continue",
