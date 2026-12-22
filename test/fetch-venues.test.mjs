@@ -6,19 +6,23 @@ import test from 'node:test'
 import { pathToFileURL } from 'node:url'
 import {
   buildAweEvent, mergeEvents, parseAweDetail, parseAweList, parseAweListDates, parseChineseDates,
-  parseKaiTakEvent, parseKaiTakSitemap, parseKaiTakTimes, updateVenues,
+  parseKaiTakEvent, parseKaiTakSitemap, parseKaiTakTimes,
+  parseSaiShaEvent, parseSaiShaList, parseSaiShaSitemap, parseSaiShaTimes, updateVenues,
 } from '../scripts/fetch-venues.mjs'
 
 const fixture = name => readFile(new URL(`./fixtures/${name}`, import.meta.url), 'utf8')
-const [sitemap, disney, aaronKwok, nbl, brunoMars, aweList, mirror, hyrox, rainbow, babymonster] = await Promise.all([
+const [sitemap, disney, aaronKwok, nbl, brunoMars, aweList, mirror, hyrox, rainbow, babymonster, yesung, mallShow] = await Promise.all([
   'kaitak_sitemap.xml', 'kaitak_disney.html', 'kaitak_aaron_kwok.html', 'kaitak_nbl.html', 'kaitak_bruno_mars.html',
   'awe_list.html', 'awe_mirror.html', 'awe_hyrox.html', 'awe_rainbow_gala.html', 'awe_babymonster.html',
+  'saisha_yesung.html', 'saisha_mall_show.html',
 ].map(fixture))
 const slugs = {
   disney: 'disney-on-ice-presents-lets-dance',
   aaronKwok: 'fwd-insurance-presents-aaron-kwok-iconic-moment-live-in-kai-tak-26-27',
   nbl: '2026-2027-nbl-regular-season-game',
   brunoMars: 'bruno-mars-the-romantic-tour',
+  yesung: '2026-yesung-10th-anniversary-tour-about-the-things-we-called-ordinary-in-hong-kong',
+  mallShow: 'holiday-stage-spectacle',
 }
 const dates = shows => shows.map(show => show.date)
 
@@ -132,6 +136,57 @@ const hand = (id, venue, title, showDates, extra = {}) => ({
   shows: showDates.map(date => ({ date, start: null })), durationMin: null, source: 'https://example.com', ...extra,
 })
 
+test('reads Sai Sha start times in every official wording', () => {
+  const read = (...lines) => { const result = parseSaiShaTimes(lines); return result && [...result.starts] }
+  assert.deepEqual(read('2026.11.22 (星期日)', '18:00'), [['2026-11-22', '18:00']])
+  assert.deepEqual(read('2026.06.27 (星期6)', '18:00'), [['2026-06-27', '18:00']])
+  assert.deepEqual(read('2026.12.19-20 (星期六、日)', '19:00 (12.19) | 16:00 (12.20)'), [['2026-12-19', '19:00'], ['2026-12-20', '16:00']])
+  assert.deepEqual(read('2025.10.18 - 19:00 (星期六) ; 2025.10.19 - 16:00 (星期日)'), [['2025-10-18', '19:00'], ['2025-10-19', '16:00']])
+  assert.deepEqual(read('2026.04.19 (星期日)', '17:00', '2026.04.20 (星期一)', '20:00'), [['2026-04-19', '17:00'], ['2026-04-20', '20:00']])
+  assert.deepEqual(read('2026.12.31 - 2027.1.1'), [['2026-12-31', null], ['2027-01-01', null]])
+  assert.deepEqual(parseSaiShaTimes(['2026.03.28 (星期六)', '16:30 & 20:00']), { starts: new Map([['2026-03-28', '20:00']]), earlierShows: true })
+  for (const bad of [[], ['18:00'], ['2026.2.30', '18:00'], ['2026.12.19', '晚上八點'], ['2026.12.19', '25:00'], ['2026.12.19', '19:00 (12.21)']]) {
+    assert.equal(parseSaiShaTimes(bad), null)
+  }
+})
+
+test('parses Sai Sha concerts and skips mall promotions', () => {
+  assert.deepEqual(parseSaiShaEvent(yesung, slugs.yesung), {
+    importKey: `saisha:${slugs.yesung}`,
+    title: '2026 YESUNG 10TH ANNIVERSARY TOUR - ABOUT THE THINGS WE CALLED ORDINARY IN HONG KONG',
+    venue: '西沙 GO PARK 安盛創夢館',
+    area: '西沙',
+    category: 'concert',
+    shows: [{ date: '2026-12-19', start: '19:00' }, { date: '2026-12-20', start: '16:00' }],
+    durationMin: null,
+    source: `https://www.goparksaisha.hk/tc/happening-event/${slugs.yesung}/`,
+  })
+  assert.equal(parseSaiShaEvent(mallShow, slugs.mallShow), null)
+  assert.throws(() => parseSaiShaEvent('<title>Just a moment...</title>', 'x'), /event data not found/)
+  assert.deepEqual(parseSaiShaList('<a href="https://www.goparksaisha.hk/tc/happening-event/a/"></a><a href="https://www.goparksaisha.hk/tc/happening-event/a/">'), ['a'])
+  const row = (slug, date) => `<url><loc>https://www.goparksaisha.hk/tc/happening-event/${slug}/</loc><lastmod>${date}T00:00:00+00:00</lastmod></url>`
+  assert.deepEqual(parseSaiShaSitemap(row('new', '2026-12-01') + row('old', '2026-01-01'), '2026-11-06'), ['new'])
+})
+
+test('Sai Sha: drops cancelled concerts, keeps unreadable ones, accepts an empty schedule', async t => {
+  const auto = (slug, fields) => hand(`saisha-${slug}`, '西沙 GO PARK 安盛創夢館', slug, ['2027-03-01'],
+    { importKey: `saisha:${slug}`, source: `https://www.goparksaisha.hk/tc/happening-event/${slug}/`, ...fields })
+  const run = async (events, options) => {
+    const output = await eventsFile(t, events)
+    const result = await updateVenues({ output, load: fakeSite(options), now: new Date('2026-12-18T00:00:00Z'), log: () => {} })
+    return { result, sai: JSON.parse(await readFile(output, 'utf8')).events.filter(event => event.area === '西沙' || /西沙/.test(event.venue)) }
+  }
+  const normal = await run([auto('gone'), auto('broken')])
+  assert.deepEqual(normal.result.failures, [])
+  assert.deepEqual(normal.sai.map(event => event.importKey), [`saisha:${slugs.yesung}`, 'saisha:broken'])
+  const empty = await run([], { saiShaEmpty: true })
+  assert.deepEqual(empty.result.failures, [])
+  assert.equal(empty.sai.length, 0)
+  const down = await run([auto('gone')], { saiShaDown: true })
+  assert.equal(down.result.failures.length, 1)
+  assert.equal(down.sai.length, 1)
+})
+
 test('merges imported events with hand-added entries', () => {
   const existing = [
     hand('awe-babymonster-choom', '亞博館 AsiaWorld-Arena', 'BABYMONSTER WORLD TOUR [CHOOM]', ['2027-01-08']),
@@ -182,10 +237,21 @@ async function eventsFile(t, events) {
   return output
 }
 
-function fakeSite({ kaiTakDown = false, aweDown = false } = {}) {
+function fakeSite({ kaiTakDown = false, aweDown = false, saiShaDown = false, saiShaEmpty = false } = {}) {
   const detail = { 25540: mirror, 27728: hyrox, 25039: rainbow, 26517: babymonster }
   const kaiTak = { [slugs.disney]: disney, [slugs.aaronKwok]: aaronKwok, [slugs.nbl]: nbl, [slugs.brunoMars]: brunoMars }
+  const saiSha = { [slugs.mallShow]: mallShow, ...(saiShaEmpty ? {} : { [slugs.yesung]: yesung }) }
   return async url => {
+    if (url.includes('goparksaisha')) {
+      if (saiShaDown) throw new Error('HTTP 503')
+      const link = slug => `https://www.goparksaisha.hk/tc/happening-event/${slug}/`
+      if (url.endsWith('/happenings/')) return Object.keys(saiSha).map(slug => `<a href="${link(slug)}">`).join('')
+      if (url.endsWith('sitemap.xml')) return Object.keys(saiSha).map(slug => `<url><loc>${link(slug)}</loc><lastmod>2026-12-15T00:00:00+00:00</lastmod></url>`).join('')
+      const slug = url.split('/').at(-2)
+      if (slug === 'broken') return '<html></html>'
+      if (saiSha[slug]) return saiSha[slug]
+      throw Object.assign(new Error(`HTTP 404 ${slug}`), { status: 404 })
+    }
     if (url.endsWith('sitemap.xml')) {
       if (kaiTakDown) throw new Error('HTTP 503')
       return Object.keys(kaiTak).map(slug => `<loc>https://www.kaitaksportspark.com.hk/tc/events-tickets/${slug}</loc>`).join('\n')

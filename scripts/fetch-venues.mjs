@@ -1,6 +1,6 @@
-// 每日讀取啟德體育園同亞博官方網站，更新 events.json 入面兩個場館嘅大型活動。
+// 每日讀取啟德體育園、亞博同西沙 GO PARK 官方網站，更新 events.json 入面三個場館嘅大型活動。
 // 只抄官方公佈嘅活動名、日期、開場時間、場地；冇公佈嘅寫 null，唔估。
-// 人手加嘅活動（例如西沙 GO PARK）程式搵唔到就原封不動保留。
+// 人手加嘅活動（例如西九）程式搵唔到就原封不動保留。
 import { readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
@@ -10,6 +10,10 @@ export const KAI_TAK_ORIGIN = 'https://kaitaksportspark.com.hk'
 const KAI_TAK_SITEMAP = 'https://www.kaitaksportspark.com.hk/sitemap.xml'
 export const AWE_ORIGIN = 'https://www.asiaworld-expo.com'
 const AWE_LIST = `${AWE_ORIGIN}/zh-tc/whats-on/upcoming-events/`
+export const SAI_SHA_ORIGIN = 'https://www.goparksaisha.hk'
+const SAI_SHA_LIST = `${SAI_SHA_ORIGIN}/tc/happenings/`
+const SAI_SHA_SITEMAP = `${SAI_SHA_ORIGIN}/tc/happening-event-sitemap.xml`
+const SAI_SHA_RECENT_DAYS = 45
 const USER_AGENT = 'stitch-events bot (+https://github.com/mtrcow/stitch-events)'
 
 // 只收主場館同體藝館；聯賽常規賽等細型賽事唔收（同人手清單一致）。
@@ -317,6 +321,98 @@ export function buildAweEvent(item, slots) {
   }
 }
 
+const saiShaSlugs = text => [...text.matchAll(/goparksaisha\.hk\/(?:tc|en|sc)\/happening-event\/([^/"<\s]+)\//g)]
+  .map(match => match[1].toLowerCase())
+
+// 西沙「活動」列表：演唱會同商場推廣撈埋一齊，之後逐頁按場地篩選。
+export function parseSaiShaList(html) {
+  return [...new Set(saiShaSlugs(html))]
+}
+
+// sitemap 入面由 since（YYYY-MM-DD）起更新過嘅活動頁，補返列表未必有列嘅新活動。
+export function parseSaiShaSitemap(xml, since) {
+  const slugs = []
+  for (const [, entry] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const modified = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})/)?.[1]
+    if (modified && modified >= since) slugs.push(...saiShaSlugs(entry.match(/<loc>[^<]*<\/loc>/)?.[0] ?? ''))
+  }
+  return [...new Set(slugs)]
+}
+
+// 西沙時間欄：「2026.11.22 (星期日)／18:00」「2026.12.19-20／19:00 (12.19) | 16:00 (12.20)」
+// 「2025.10.18 - 19:00 ; 2025.10.19 - 16:00」「16:30 & 20:00」；讀唔明回傳 null。
+export function parseSaiShaTimes(lines) {
+  const starts = new Map()
+  let current = []
+  let earlierShows = false
+  const setStart = (dates, times) => {
+    if (times.length > 1) earlierShows = true
+    const latest = times.map(time => time.padStart(5, '0')).sort().at(-1)
+    if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(latest)) return false
+    for (const date of dates) {
+      const previous = starts.get(date)
+      if (previous) earlierShows = true
+      if (!previous || latest > previous) starts.set(date, latest)
+    }
+    return true
+  }
+  const timeList = /^\d{1,2}:\d{2}(?:\s*[&|、,/]\s*\d{1,2}:\d{2})*$/
+  for (const raw of lines.flatMap(line => line.normalize('NFKC').split(';'))) {
+    let line = raw.replace(/\((?:星期|週)?[一二三四五六日天\d]?(?:[、,&-](?:星期|週)?[一二三四五六日天])*\)/g, ' ')
+      .replace(/\s+/g, ' ').trim()
+    if (!line) continue
+    const dated = line.match(/^(\d{4})\.(\d{1,2})\.(\d{1,2})(?:\s*[-–—至]\s*(?:(?:(\d{4})\.)?(\d{1,2})\.)?(\d{1,2})(?![\d:.]))?/)
+    if (dated) {
+      const [, year, month, day, lastYear, lastMonth, lastDay] = dated
+      const first = validDate(year, month, day)
+      const last = lastDay ? validDate(lastYear ?? year, lastMonth ?? month, lastDay) : first
+      if (!first || !last || last < first) return null
+      current = [...daysBetween(first, last)]
+      if (current.length > 31) return null
+      for (const date of current) if (!starts.has(date)) starts.set(date, null)
+      line = line.slice(dated[0].length).replace(/^\s*[-–—]?\s*/, '')
+      if (!line) continue
+    }
+    if (!current.length) return null
+    if (timeList.test(line)) {
+      if (!setStart(current, line.match(/\d{1,2}:\d{2}/g))) return null
+      continue
+    }
+    for (const part of line.split('|')) {
+      const own = part.trim().match(/^(\d{1,2}:\d{2}(?:\s*[&、,/]\s*\d{1,2}:\d{2})*)\s*\((\d{1,2})\.(\d{1,2})\)$/)
+      const date = own && current.find(day => day.slice(5) === `${pad(own[2])}-${pad(own[3])}`)
+      if (!date || !setStart([date], own[1].match(/\d{1,2}:\d{2}/g))) return null
+    }
+  }
+  return starts.size ? { starts, earlierShows } : null
+}
+
+// 一個西沙活動頁 → 活動；唔係安盛創夢館（演唱會場地）就回傳 null。
+export function parseSaiShaEvent(html, slug) {
+  const title = plainText(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '')
+  if (!title || !html.includes('details-meta-wrapper')) throw new Error(`Sai Sha ${slug}: event data not found`)
+  const value = icon => html.match(new RegExp(`<div class="${icon}"></div>\\s*<div class="value">([\\s\\S]*?)</div><!-- \\.value-->`))?.[1] ?? ''
+  if (!/安盛創夢館/.test(plainText(value('icon-location')))) return null
+  const lines = value('icon-time').split(/<\/p>|<br\s*\/?>/).map(plainText).filter(Boolean)
+  const times = parseSaiShaTimes(lines)
+  if (!times) throw new Error(`Sai Sha ${slug}: cannot read date "${lines.join(' / ')}"`)
+  const shows = [...times.starts].map(([date, start]) => ({ date, start })).sort((a, b) => a.date.localeCompare(b.date))
+  const notes = []
+  if (times.earlierShows) notes.push('另有較早場次，呢度只列每日最後一場')
+  if (shows.some(show => show.start === null)) notes.push('官網未列開場時間')
+  return {
+    importKey: `saisha:${slug}`,
+    title,
+    venue: '西沙 GO PARK 安盛創夢館',
+    area: '西沙',
+    category: 'concert',
+    shows,
+    durationMin: null,
+    source: `${SAI_SHA_ORIGIN}/tc/happening-event/${slug}/`,
+    ...(notes.length ? { note: notes.join('；') } : {}),
+  }
+}
+
 // 用嚟對返人手加過、但冇 importKey 嘅活動（例如 BABYMONSTER 兩邊寫法唔同）。
 const STOP_WORDS = new Set(['concert', 'tour', 'live', 'hong', 'kong', 'world', 'asia', 'the', 'and', 'presents',
   '2026', '2027', '2028', 'fan', 'meeting', '香港', '演唱', '唱會', '巡迴', '呈獻'])
@@ -333,7 +429,8 @@ function titleTokens(title) {
 }
 
 const venueGroup = event => /啟德/.test(`${event.venue} ${event.area}`) ? 'kaitak'
-  : /亞博|AsiaWorld/i.test(`${event.venue} ${event.area}`) ? 'awe' : null
+  : /亞博|AsiaWorld/i.test(`${event.venue} ${event.area}`) ? 'awe'
+    : /西沙|GO PARK/i.test(`${event.venue} ${event.area}`) ? 'saisha' : null
 const lastDate = event => event.shows.map(show => show.date).sort().at(-1) ?? ''
 
 function matchesExisting(existing, imported) {
@@ -344,6 +441,7 @@ function matchesExisting(existing, imported) {
     const slug = existing.source?.match(/\/events-tickets\/([a-z0-9-]+)/)?.[1]
     return slug !== undefined && `kaitak:${slug}` === imported.importKey
   }
+  if (group === 'saisha') return `saisha:${saiShaSlugs(existing.source ?? '')[0]}` === imported.importKey
   const dates = new Set(imported.shows.map(show => show.date))
   if (!existing.shows.some(show => dates.has(show.date))) return false
   const tokens = titleTokens(imported.title)
@@ -391,8 +489,19 @@ async function fetchText(url, { delayMs }) {
     headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'zh-HK,zh;q=0.9' },
     signal: AbortSignal.timeout(30_000),
   })
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`)
+  if (!response.ok) throw Object.assign(new Error(`${url}: HTTP ${response.status}`), { status: response.status })
   return response.text()
+}
+
+// 同一個網站每次隔 2 秒先讀下一頁；唔同網站可以同時讀。
+function politeLoader() {
+  const visited = new Set()
+  return url => {
+    const site = new URL(url).hostname.replace(/^www\./, '')
+    const delayMs = visited.has(site) ? 2_000 : 0
+    visited.add(site)
+    return fetchText(url, { delayMs })
+  }
 }
 
 async function importKaiTak(load, today, log) {
@@ -441,27 +550,55 @@ async function importAwe(load, today, log) {
   return { events: events.filter(event => lastDate(event) >= today), unresolved }
 }
 
+async function importSaiSha(load, today, log, existing) {
+  const listed = parseSaiShaList(await load(SAI_SHA_LIST))
+  const since = new Date(Date.parse(`${today}T00:00:00Z`) - SAI_SHA_RECENT_DAYS * 86_400_000).toISOString().slice(0, 10)
+  const recent = parseSaiShaSitemap(await load(SAI_SHA_SITEMAP), since)
+  if (!listed.length || !recent.length) throw new Error('Sai Sha list or sitemap has no events')
+  // 已收錄而未完場嘅活動一定再讀，免得頁面耐咗冇更新就當係取消。
+  const known = existing.filter(event => venueGroup(event) === 'saisha').flatMap(event => saiShaSlugs(event.source ?? ''))
+  const slugs = [...new Set([...known, ...listed, ...recent])]
+  const events = []
+  const unresolved = new Set()
+  for (const slug of slugs) {
+    try {
+      const event = parseSaiShaEvent(await load(`${SAI_SHA_ORIGIN}/tc/happening-event/${slug}/`), slug)
+      if (event && lastDate(event) >= today) events.push(event)
+    } catch (error) {
+      log(`  skipped: ${error.message}`)
+      if (error.status === 404 || error.status === 410) continue // 官網已刪走
+      unresolved.add(`saisha:${slug}`)
+    }
+  }
+  if (unresolved.size > slugs.length / 2) throw new Error(`Sai Sha: ${unresolved.size}/${slugs.length} pages failed`)
+  return { events, unresolved }
+}
+
 const hkDate = now => new Date(now.getTime() + 8 * 3_600_000).toISOString().slice(0, 10)
 
 export async function updateVenues({
-  load = (() => { let first = true; return url => { const delayMs = first ? 0 : 2_000; first = false; return fetchText(url, { delayMs }) } })(),
+  load = politeLoader(),
   output = new URL('../events.json', import.meta.url),
   now = new Date(),
   log = message => console.error(message),
 } = {}) {
   const file = JSON.parse(await readFile(output, 'utf8'))
   const today = hkDate(now)
-  const importers = { kaitak: importKaiTak, awe: importAwe }
+  const importers = { kaitak: importKaiTak, awe: importAwe, saisha: importSaiSha }
   const imported = []
   const okSources = new Set()
   const unresolvedKeys = new Set()
   const failures = []
-  for (const [name, run] of Object.entries(importers)) {
+  const names = Object.keys(importers)
+  const results = await Promise.allSettled(names.map(name => importers[name](load, today, log, file.events)))
+  for (const [index, name] of names.entries()) {
     try {
-      const { events, unresolved } = await run(load, today, log)
+      if (results[index].status === 'rejected') throw results[index].reason
+      const { events, unresolved } = results[index].value
       const previousCount = file.events.filter(event => venueGroup(event) === name && lastDate(event) >= today).length
       const found = events.filter(event => !event.partial).length
-      if (found === 0 || found < previousCount * 0.3) {
+      // 西沙可以真係冇演唱會排期，所以只靠 importSaiSha 自己檢查網頁格式。
+      if (name !== 'saisha' && (found === 0 || found < previousCount * 0.3)) {
         throw new Error(`${name} safety check failed: ${found} events (previously ${previousCount})`)
       }
       imported.push(...events)
@@ -478,7 +615,7 @@ export async function updateVenues({
     const next = {
       ...file,
       updated: today,
-      note: '啟德主場館、啟德體藝館同亞博嘅活動每日由程式讀取官方網站自動更新（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。',
+      note: '啟德主場館、啟德體藝館、亞博同西沙 GO PARK 嘅活動每日由程式讀取官方網站自動更新（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。',
       events,
     }
     const temporary = new URL(`${output.href}.${process.pid}.tmp`)
@@ -495,7 +632,7 @@ export async function updateVenues({
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   try {
     const { counts, failures } = await updateVenues()
-    console.log(`events.json: Kai Tak ${counts.kaitak}, AsiaWorld-Expo ${counts.awe} current events`)
+    console.log(`events.json: Kai Tak ${counts.kaitak}, AsiaWorld-Expo ${counts.awe}, Sai Sha ${counts.saisha} current events`)
     for (const failure of failures) console.error(`FAILED: ${failure}`)
     if (failures.length) process.exitCode = 1
   } catch (error) {

@@ -1,5 +1,5 @@
 #!/bin/bash
-# 喺少爺部 Mac 每日由 launchd 執行：讀會展、啟德、亞博活動 → 有變先 commit + push。
+# 喺少爺部 Mac 每日由 launchd 執行：讀會展、啟德、亞博、西沙活動 → 有變先 commit + push。
 # 會展會擋雲端伺服器（GitHub Actions 403），所以改喺家用網絡行。
 # 一個場館讀唔到唔會阻住其他場館更新；有失敗就喺 Mac 彈通知。
 set -uo pipefail
@@ -19,7 +19,7 @@ fi
 node --test >/dev/null 2>&1 || fail "測試唔過"
 problems=()
 node scripts/fetch-hkcec.mjs || problems+=("會展")
-node scripts/fetch-venues.mjs || problems+=("啟德／亞博")
+node scripts/fetch-venues.mjs || problems+=("啟德／亞博／西沙")
 
 changed=()
 for file in hkcec.json events.json; do
