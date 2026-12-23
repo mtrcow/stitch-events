@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "timezone": "Asia/Hong_Kong",
   "note": "啟德主場館、啟德體藝館、亞博同西沙 GO PARK 嘅活動每日由程式讀取官方網站自動更新，文化中心、大會堂等表演場地讀取城市售票網同康文署公開資料（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。",
   "events": [
@@ -81,10 +81,6 @@
       "category": "show",
       "shows": [
         {
-          "date": "2026-12-22",
-          "start": "19:15"
-        },
-        {
           "date": "2026-12-23",
           "start": "19:15"
         }
@@ -101,10 +97,6 @@
       "category": "show",
       "shows": [
         {
-          "date": "2026-12-22",
-          "start": "19:30"
-        },
-        {
           "date": "2026-12-23",
           "start": "19:30"
         }
@@ -120,10 +112,6 @@
       "area": "文化中心",
       "category": "show",
       "shows": [
-        {
-          "date": "2026-12-22",
-          "start": "19:30"
-        },
         {
           "date": "2026-12-23",
           "start": "19:30"
