@@ -1,19 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-21T09:00:07.525+08:00",
+  "updated": "2026-12-24T09:00:06.753+08:00",
   "source": "https://www.hkcec.com/en/event-calendar",
   "events": [
-    {
-      "id": "hkcec-prudential-presents-twins-side-by-side-concert-2026-12-18",
-      "title": "Prudential Presents Twins Side By Side Concert",
-      "venue": "會展",
-      "area": "灣仔",
-      "category": "concert",
-      "access": "Public",
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-23",
-      "source": "https://www.hkcec.com/en/event-calendar"
-    },
     {
       "id": "hkcec-24th-hong-kong-food-festival-2026-12-24",
       "title": "24th Hong Kong Food Festival",
