@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24T09:00:06.753+08:00",
+  "updated": "2026-12-25T09:00:07.572+08:00",
   "source": "https://www.hkcec.com/en/event-calendar",
   "events": [
     {
@@ -188,6 +188,17 @@
       "access": "Trade",
       "startDate": "2027-03-15",
       "endDate": "2027-03-18",
+      "source": "https://www.hkcec.com/en/event-calendar"
+    },
+    {
+      "id": "hkcec-art-basel-2027-03-25",
+      "title": "ART BASEL",
+      "venue": "會展",
+      "area": "灣仔",
+      "category": "exhibition",
+      "access": "Trade and Public",
+      "startDate": "2027-03-25",
+      "endDate": "2027-03-27",
       "source": "https://www.hkcec.com/en/event-calendar"
     },
     {
