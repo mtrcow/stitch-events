@@ -1,128 +1,40 @@
 {
   "version": 1,
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "timezone": "Asia/Hong_Kong",
   "note": "啟德主場館、啟德體藝館、亞博同西沙 GO PARK 嘅活動每日由程式讀取官方網站自動更新，文化中心、大會堂等表演場地讀取城市售票網同康文署公開資料（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。",
   "events": [
     {
-      "id": "awe-mirror-live-in-hong-kong-2026",
-      "importKey": "awe:25540",
-      "title": "FWD富衛保險 呈獻：MIRROR \"12 AS 1\" LIVE 2026",
-      "venue": "亞博館 AsiaWorld-Arena",
-      "area": "機場",
-      "category": "concert",
-      "shows": [
-        {
-          "date": "2026-12-11",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-12",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-13",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-15",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-16",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-17",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-18",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-19",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-20",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-21",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-23",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-24",
-          "start": "21:30"
-        },
-        {
-          "date": "2026-12-25",
-          "start": "20:15"
-        },
-        {
-          "date": "2026-12-26",
-          "start": "20:15"
-        }
-      ],
-      "durationMin": null,
-      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/mirror-live-in-hong-kong-2026/?event_type=Concert&ebmsid=25540"
-    },
-    {
-      "id": "awe-rainbow-gala-34",
-      "importKey": "awe:25039",
-      "title": "Rainbow Gala HK 34 同人誌即賣會",
-      "venue": "亞博館 2，6 及 8 號展館",
-      "area": "機場",
-      "category": "exhibition",
-      "shows": [
-        {
-          "date": "2026-12-25",
-          "start": "12:00"
-        },
-        {
-          "date": "2026-12-26",
-          "start": "12:00"
-        }
-      ],
-      "durationMin": 420,
-      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/rainbow-gala-34/?event_type=Exhibition&ebmsid=25039"
-    },
-    {
-      "id": "urbtix-HR26SFWD",
-      "importKey": "urbtix:HR26SFWD",
-      "title": "SF管樂推廣音樂會I — 管の魔法",
-      "venue": "荃灣大會堂 演奏廳",
-      "area": "荃灣大會堂",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2026-12-26",
-          "start": "19:30"
-        }
-      ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/15674"
-    },
-    {
-      "id": "urbtix-HU26WINT",
-      "importKey": "urbtix:HU26WINT",
-      "title": "冬日交響",
+      "id": "urbtix-HU26PACC",
+      "importKey": "urbtix:HU26PACC",
+      "title": "Pro Arte 聖誕音樂會 - 聖誕樂繪",
       "venue": "香港文化中心 音樂廳",
       "area": "文化中心",
       "category": "show",
       "shows": [
         {
-          "date": "2026-12-26",
+          "date": "2026-12-27",
           "start": "20:00"
         }
       ],
       "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/15747"
+      "source": "https://www.urbtix.hk/event-detail/15825"
+    },
+    {
+      "id": "urbtix-HR26DA",
+      "importKey": "urbtix:HR26DA",
+      "title": "Welcome to Dance in Attitude",
+      "venue": "元朗劇院 演藝廳",
+      "area": "元朗劇院",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-27",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15900"
     },
     {
       "id": "urbtix-LK26MEN",
@@ -132,10 +44,6 @@
       "area": "屯門大會堂",
       "category": "show",
       "shows": [
-        {
-          "date": "2026-12-26",
-          "start": "20:00"
-        },
         {
           "date": "2026-12-27",
           "start": "14:00"
@@ -149,20 +57,36 @@
       "source": "https://www.urbtix.hk/event-detail/15695"
     },
     {
-      "id": "urbtix-LK26SD",
-      "importKey": "urbtix:LK26SD",
-      "title": "春天實驗劇團《好姐賣粉果》－屯門大會堂場地伙伴計劃",
-      "venue": "屯門大會堂 演奏廳",
-      "area": "屯門大會堂",
+      "id": "urbtix-HU26SUAW2",
+      "importKey": "urbtix:HU26SUAW2",
+      "title": "梓銣藝敍天-兒童及青少年粵劇折子戲匯演",
+      "venue": "高山劇場 新翼演藝廳",
+      "area": "高山劇場",
       "category": "show",
       "shows": [
         {
-          "date": "2026-12-26",
-          "start": "15:00"
+          "date": "2026-12-27",
+          "start": "14:15"
         }
       ],
-      "durationMin": 125,
-      "source": "https://www.urbtix.hk/event-detail/15694"
+      "durationMin": 195,
+      "source": "https://www.urbtix.hk/event-detail/15919"
+    },
+    {
+      "id": "urbtix-HR26YWCA2",
+      "importKey": "urbtix:HR26YWCA2",
+      "title": "浴火鳳凰 - 盧思泓與香港女青中樂團",
+      "venue": "荃灣大會堂 演奏廳",
+      "area": "荃灣大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-27",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15871"
     },
     {
       "id": "urbtix-HU26KBOOTS",
@@ -172,14 +96,6 @@
       "area": "東九文化中心",
       "category": "show",
       "shows": [
-        {
-          "date": "2026-12-26",
-          "start": "14:00"
-        },
-        {
-          "date": "2026-12-26",
-          "start": "19:00"
-        },
         {
           "date": "2026-12-27",
           "start": "14:00"
@@ -225,22 +141,6 @@
       "source": "https://www.urbtix.hk/event-detail/15901"
     },
     {
-      "id": "urbtix-HU26COASA",
-      "importKey": "urbtix:HU26COASA",
-      "title": "粵劇戲曲研習協會-任白龍梅戲曲情",
-      "venue": "高山劇場 新翼演藝廳",
-      "area": "高山劇場",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2026-12-26",
-          "start": "19:15"
-        }
-      ],
-      "durationMin": 195,
-      "source": "https://www.urbtix.hk/event-detail/15947"
-    },
-    {
       "id": "urbtix-HR26STAP",
       "importKey": "urbtix:HR26STAP",
       "title": "耀梁昇粵劇團創團呈獻 粵劇演出",
@@ -248,10 +148,6 @@
       "area": "沙田大會堂",
       "category": "show",
       "shows": [
-        {
-          "date": "2026-12-26",
-          "start": "19:15"
-        },
         {
           "date": "2026-12-27",
           "start": "19:15"
@@ -273,84 +169,12 @@
       "category": "show",
       "shows": [
         {
-          "date": "2026-12-26",
-          "start": "14:30"
-        },
-        {
-          "date": "2026-12-26",
-          "start": "19:30"
-        },
-        {
           "date": "2026-12-27",
           "start": "14:30"
         }
       ],
       "durationMin": 125,
       "source": "https://www.urbtix.hk/event-detail/15636"
-    },
-    {
-      "id": "urbtix-HU26PACC",
-      "importKey": "urbtix:HU26PACC",
-      "title": "Pro Arte 聖誕音樂會 - 聖誕樂繪",
-      "venue": "香港文化中心 音樂廳",
-      "area": "文化中心",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2026-12-27",
-          "start": "20:00"
-        }
-      ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/15825"
-    },
-    {
-      "id": "urbtix-HR26DA",
-      "importKey": "urbtix:HR26DA",
-      "title": "Welcome to Dance in Attitude",
-      "venue": "元朗劇院 演藝廳",
-      "area": "元朗劇院",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2026-12-27",
-          "start": "19:30"
-        }
-      ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/15900"
-    },
-    {
-      "id": "urbtix-HU26SUAW2",
-      "importKey": "urbtix:HU26SUAW2",
-      "title": "梓銣藝敍天-兒童及青少年粵劇折子戲匯演",
-      "venue": "高山劇場 新翼演藝廳",
-      "area": "高山劇場",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2026-12-27",
-          "start": "14:15"
-        }
-      ],
-      "durationMin": 195,
-      "source": "https://www.urbtix.hk/event-detail/15919"
-    },
-    {
-      "id": "urbtix-HR26YWCA2",
-      "importKey": "urbtix:HR26YWCA2",
-      "title": "浴火鳳凰 - 盧思泓與香港女青中樂團",
-      "venue": "荃灣大會堂 演奏廳",
-      "area": "荃灣大會堂",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2026-12-27",
-          "start": "20:00"
-        }
-      ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/15871"
     },
     {
       "id": "urbtix-HK26PA27",
