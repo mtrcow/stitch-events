@@ -1,19 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-28T09:00:07.307+08:00",
+  "updated": "2026-12-29T09:00:06.420+08:00",
   "source": "https://www.hkcec.com/en/event-calendar",
   "events": [
-    {
-      "id": "hkcec-24th-hong-kong-food-festival-2026-12-24",
-      "title": "24th Hong Kong Food Festival",
-      "venue": "會展",
-      "area": "灣仔",
-      "category": "exhibition",
-      "access": "Public",
-      "startDate": "2026-12-24",
-      "endDate": "2026-12-28",
-      "source": "https://www.hkcec.com/en/event-calendar"
-    },
     {
       "id": "hkcec-hktdc-hong-kong-baby-products-fair-2027-01-11",
       "title": "HKTDC Hong Kong Baby Products Fair",
@@ -199,6 +188,17 @@
       "access": "Trade",
       "startDate": "2027-04-13",
       "endDate": "2027-04-16",
+      "source": "https://www.hkcec.com/en/event-calendar"
+    },
+    {
+      "id": "hkcec-onchain-finance-hong-kong-web3-festival-2027-onchain-finance-2027香港web3嘉年華-2027-04-19",
+      "title": "\"OnChain Finance\" Hong Kong Web3 Festival 2027 \"OnChain Finance\" 2027香港Web3嘉年華",
+      "venue": "會展",
+      "area": "灣仔",
+      "category": "exhibition",
+      "access": "By Registration",
+      "startDate": "2027-04-19",
+      "endDate": "2027-04-21",
       "source": "https://www.hkcec.com/en/event-calendar"
     },
     {
