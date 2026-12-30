@@ -1,9 +1,41 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "timezone": "Asia/Hong_Kong",
   "note": "啟德主場館、啟德體藝館、亞博同西沙 GO PARK 嘅活動每日由程式讀取官方網站自動更新，文化中心、大會堂等表演場地讀取城市售票網同康文署公開資料（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。",
   "events": [
+    {
+      "id": "urbtix-HU26SUMI",
+      "importKey": "urbtix:HU26SUMI",
+      "title": "志德如瑜景敏明輝",
+      "venue": "高山劇場 新翼演藝廳",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-30",
+          "start": "19:15"
+        }
+      ],
+      "durationMin": 195,
+      "source": "https://www.urbtix.hk/event-detail/16033"
+    },
+    {
+      "id": "urbtix-HR26BCWL",
+      "importKey": "urbtix:HR26BCWL",
+      "title": "新編粵劇〈慈航普渡觀世音〉",
+      "venue": "沙田大會堂 演奏廳",
+      "area": "沙田大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2026-12-30",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15819"
+    },
     {
       "id": "urbtix-HU26KBOOTS",
       "importKey": "urbtix:HU26KBOOTS",
@@ -12,10 +44,6 @@
       "area": "東九文化中心",
       "category": "show",
       "shows": [
-        {
-          "date": "2026-12-29",
-          "start": "19:00"
-        },
         {
           "date": "2026-12-30",
           "start": "19:00"
@@ -57,48 +85,12 @@
       "category": "show",
       "shows": [
         {
-          "date": "2026-12-29",
-          "start": "19:30"
-        },
-        {
           "date": "2026-12-30",
           "start": "19:30"
         }
       ],
       "durationMin": 115,
       "source": "https://www.urbtix.hk/event-detail/15028"
-    },
-    {
-      "id": "urbtix-HU26SUMI",
-      "importKey": "urbtix:HU26SUMI",
-      "title": "志德如瑜景敏明輝",
-      "venue": "高山劇場 新翼演藝廳",
-      "area": "高山劇場",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2026-12-30",
-          "start": "19:15"
-        }
-      ],
-      "durationMin": 195,
-      "source": "https://www.urbtix.hk/event-detail/16033"
-    },
-    {
-      "id": "urbtix-HR26BCWL",
-      "importKey": "urbtix:HR26BCWL",
-      "title": "新編粵劇〈慈航普渡觀世音〉",
-      "venue": "沙田大會堂 演奏廳",
-      "area": "沙田大會堂",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2026-12-30",
-          "start": "19:30"
-        }
-      ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/15819"
     },
     {
       "id": "urbtix-LK26RC",
@@ -420,6 +412,30 @@
       ],
       "durationMin": null,
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/2027-babymonster-tour-in-hong-kong/?event_type=Concert&ebmsid=26517"
+    },
+    {
+      "id": "urbtix-HK27SF01",
+      "importKey": "urbtix:HK27SF01",
+      "title": "香港小交響樂團 — 《我的音樂日記》：麥萊叔叔的超級玩具王國",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-08",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-09",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-01-10",
+          "start": "15:00"
+        }
+      ],
+      "durationMin": 120,
+      "source": "https://www.urbtix.hk/event-detail/15882"
     },
     {
       "id": "urbtix-HU27NYCC",
