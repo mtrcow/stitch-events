@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29T09:00:06.420+08:00",
+  "updated": "2027-01-01T09:00:07.686+08:00",
   "source": "https://www.hkcec.com/en/event-calendar",
   "events": [
     {
@@ -48,6 +48,17 @@
       "source": "https://www.hkcec.com/en/event-calendar"
     },
     {
+      "id": "hkcec-tencent-agent-day-2027-01-21",
+      "title": "Tencent Agent Day",
+      "venue": "會展",
+      "area": "灣仔",
+      "category": "exhibition",
+      "access": "Trade and Public",
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-22",
+      "source": "https://www.hkcec.com/en/event-calendar"
+    },
+    {
       "id": "hkcec-asian-financial-forum-2027-01-26",
       "title": "Asian Financial Forum",
       "venue": "會展",
@@ -56,6 +67,17 @@
       "access": "By Registration",
       "startDate": "2027-01-26",
       "endDate": "2027-01-27",
+      "source": "https://www.hkcec.com/en/event-calendar"
+    },
+    {
+      "id": "hkcec-consensus-hong-kong-2027-02-02",
+      "title": "Consensus Hong Kong",
+      "venue": "會展",
+      "area": "灣仔",
+      "category": "exhibition",
+      "access": "Trade",
+      "startDate": "2027-02-02",
+      "endDate": "2027-02-03",
       "source": "https://www.hkcec.com/en/event-calendar"
     },
     {
@@ -136,8 +158,8 @@
       "source": "https://www.hkcec.com/en/event-calendar"
     },
     {
-      "id": "hkcec-hong-kong-international-film-tv-market-filmart-2027-03-15",
-      "title": "Hong Kong International Film & TV Market (FILMART)",
+      "id": "hkcec-hong-kong-international-film-tv-market-filmart-香港國際影視展-2027-03-15",
+      "title": "Hong Kong International Film & TV Market (FILMART) (香港國際影視展)",
       "venue": "會展",
       "area": "灣仔",
       "category": "exhibition",

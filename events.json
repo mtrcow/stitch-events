@@ -1,65 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "timezone": "Asia/Hong_Kong",
   "note": "啟德主場館、啟德體藝館、亞博同西沙 GO PARK 嘅活動每日由程式讀取官方網站自動更新，文化中心、大會堂等表演場地讀取城市售票網同康文署公開資料（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。",
   "events": [
-    {
-      "id": "urbtix-LK26RC",
-      "importKey": "urbtix:LK26RC",
-      "title": "春天戲曲發展 粵劇《荷池影美》及《折子戲精選》－屯門大會堂場地夥伴計劃",
-      "venue": "屯門大會堂 演奏廳",
-      "area": "屯門大會堂",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2026-12-31",
-          "start": "19:15"
-        },
-        {
-          "date": "2027-01-01",
-          "start": "13:45"
-        }
-      ],
-      "durationMin": 210,
-      "source": "https://www.urbtix.hk/event-detail/15835"
-    },
-    {
-      "id": "urbtix-HU26KBOOTS",
-      "importKey": "urbtix:HU26KBOOTS",
-      "title": "百老匯原版音樂劇《長靴皇后》",
-      "venue": "東九文化中心 劇院",
-      "area": "東九文化中心",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2026-12-31",
-          "start": "19:00"
-        },
-        {
-          "date": "2027-01-01",
-          "start": "14:00"
-        },
-        {
-          "date": "2027-01-01",
-          "start": "19:00"
-        },
-        {
-          "date": "2027-01-02",
-          "start": "14:00"
-        },
-        {
-          "date": "2027-01-02",
-          "start": "19:00"
-        },
-        {
-          "date": "2027-01-03",
-          "start": "14:00"
-        }
-      ],
-      "durationMin": 150,
-      "source": "https://www.urbtix.hk/event-detail/15901"
-    },
     {
       "id": "ktsp-aaron-kwok-2627",
       "importKey": "kaitak:fwd-insurance-presents-aaron-kwok-iconic-moment-live-in-kai-tak-26-27",
@@ -115,6 +59,54 @@
       ],
       "durationMin": 210,
       "source": "https://www.urbtix.hk/event-detail/15955"
+    },
+    {
+      "id": "urbtix-LK26RC",
+      "importKey": "urbtix:LK26RC",
+      "title": "春天戲曲發展 粵劇《荷池影美》及《折子戲精選》－屯門大會堂場地夥伴計劃",
+      "venue": "屯門大會堂 演奏廳",
+      "area": "屯門大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-01",
+          "start": "13:45"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/15835"
+    },
+    {
+      "id": "urbtix-HU26KBOOTS",
+      "importKey": "urbtix:HU26KBOOTS",
+      "title": "百老匯原版音樂劇《長靴皇后》",
+      "venue": "東九文化中心 劇院",
+      "area": "東九文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-01",
+          "start": "14:00"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "14:00"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "14:00"
+        }
+      ],
+      "durationMin": 150,
+      "source": "https://www.urbtix.hk/event-detail/15901"
     },
     {
       "id": "urbtix-HR27NANA",
@@ -1148,6 +1140,26 @@
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/katseye-concert-tour-in-hong-kong-2027/?event_type=Concert&ebmsid=27800"
     },
     {
+      "id": "urbtix-HU27SPR",
+      "importKey": "urbtix:HU27SPR",
+      "title": "2027 春季音樂會",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-02-02",
+          "start": "20:00"
+        },
+        {
+          "date": "2027-02-03",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": 150,
+      "source": "https://www.urbtix.hk/event-detail/15985"
+    },
+    {
       "id": "urbtix-HK27PA05",
       "importKey": "urbtix:HK27PA05",
       "title": "香港管弦樂團：送馬迎羊新春盛會",
@@ -1167,7 +1179,7 @@
       "id": "urbtix-HU27YUM2",
       "importKey": "urbtix:HU27YUM2",
       "title": "悅鳴劇藝坊 粵劇演出",
-      "venue": "高山劇場",
+      "venue": "高山劇場 劇院",
       "area": "高山劇場",
       "category": "show",
       "shows": [
@@ -1184,15 +1196,30 @@
           "start": "19:30"
         }
       ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/16018",
-      "note": "官方資料未列明哪個廳，人數可能較少"
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/16018"
+    },
+    {
+      "id": "urbtix-HU27FWO",
+      "importKey": "urbtix:HU27FWO",
+      "title": "香港節日管樂團周年音樂會 2027 - 暮光月影",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-02-09",
+          "start": "15:00"
+        }
+      ],
+      "durationMin": 90,
+      "source": "https://www.urbtix.hk/event-detail/15987"
     },
     {
       "id": "urbtix-HU27COS",
       "importKey": "urbtix:HU27COS",
       "title": "眾樂樂粵劇折子戲分享",
-      "venue": "高山劇場",
+      "venue": "高山劇場 新翼演藝廳",
       "area": "高山劇場",
       "category": "show",
       "shows": [
@@ -1201,9 +1228,32 @@
           "start": "19:15"
         }
       ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/16092",
-      "note": "官方資料未列明哪個廳，人數可能較少"
+      "durationMin": 195,
+      "source": "https://www.urbtix.hk/event-detail/16092"
+    },
+    {
+      "id": "urbtix-HR27TRUMP",
+      "importKey": "urbtix:HR27TRUMP",
+      "title": "粵劇特朗普7.0",
+      "venue": "沙田大會堂 演奏廳",
+      "area": "沙田大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-02-11",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-02-12",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-02-13",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/16052"
     },
     {
       "id": "urbtix-HK27PA06",
@@ -1222,10 +1272,26 @@
       "source": "https://www.urbtix.hk/event-detail/15033"
     },
     {
+      "id": "urbtix-HU27RH",
+      "importKey": "urbtix:HU27RH",
+      "title": "魯斯泰姆 ‧ 海魯蒂諾夫鋼琴獨奏會",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-02-11",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 100,
+      "source": "https://www.urbtix.hk/event-detail/15887"
+    },
+    {
       "id": "urbtix-HU27NANA2",
       "importKey": "urbtix:HU27NANA2",
       "title": "藍天藝術工作室 賀年粵劇渡新歲",
-      "venue": "高山劇場",
+      "venue": "高山劇場 劇院",
       "area": "高山劇場",
       "category": "show",
       "shows": [
@@ -1242,26 +1308,8 @@
           "start": "14:15"
         }
       ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/15963",
-      "note": "官方資料未列明哪個廳，人數可能較少"
-    },
-    {
-      "id": "urbtix-HU27IMC1",
-      "importKey": "urbtix:HU27IMC1",
-      "title": "香港都會青少年室樂團 - 青少年音樂會",
-      "venue": "香港文化中心",
-      "area": "文化中心",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2027-02-12",
-          "start": "19:30"
-        }
-      ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/16067",
-      "note": "官方資料未列明哪個廳，人數可能較少"
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/15963"
     },
     {
       "id": "awe-kyuhyun-continue",
@@ -1300,21 +1348,40 @@
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/nexz-concert-tour-in-hong-kong-2027/?event_type=Concert&ebmsid=27578"
     },
     {
-      "id": "urbtix-HU27HMCC",
-      "importKey": "urbtix:HU27HMCC",
-      "title": "香港口琴音樂中心 周年音樂會 2027",
-      "venue": "香港文化中心",
-      "area": "文化中心",
+      "id": "urbtix-HR27MAO",
+      "importKey": "urbtix:HR27MAO",
+      "title": "粵劇毛澤東",
+      "venue": "沙田大會堂 演奏廳",
+      "area": "沙田大會堂",
       "category": "show",
       "shows": [
         {
           "date": "2027-02-14",
-          "start": "16:15"
+          "start": "19:30"
+        },
+        {
+          "date": "2027-02-15",
+          "start": "19:30"
         }
       ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/15988",
-      "note": "官方資料未列明哪個廳，人數可能較少"
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/16053"
+    },
+    {
+      "id": "urbtix-HU27HKSO",
+      "importKey": "urbtix:HU27HKSO",
+      "title": "香港弦樂團室樂薈萃系列 中國銀行（香港）呈獻：樂繪中國・愛意沉香",
+      "venue": "香港大會堂 音樂廳",
+      "area": "大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-02-14",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": 75,
+      "source": "https://www.urbtix.hk/event-detail/16042"
     },
     {
       "id": "urbtix-HK27PA08",
