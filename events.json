@@ -1,137 +1,9 @@
 {
   "version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "timezone": "Asia/Hong_Kong",
   "note": "啟德主場館、啟德體藝館、亞博同西沙 GO PARK 嘅活動每日由程式讀取官方網站自動更新，文化中心、大會堂等表演場地讀取城市售票網同康文署公開資料（scripts/fetch-venues.mjs）；其他場館由人手整理。只抄活動名、日期、開場時間、場地等基本資料；start 為 null 代表官方未公佈時間；durationMin 為 null 代表官方未公佈片長。會展活動由每日自動程式另外整理。",
   "events": [
-    {
-      "id": "ktsp-aaron-kwok-2627",
-      "importKey": "kaitak:fwd-insurance-presents-aaron-kwok-iconic-moment-live-in-kai-tak-26-27",
-      "title": "郭富城 ICONIC MOMENT 啟德跨年演唱會",
-      "venue": "啟德主場館",
-      "area": "啟德",
-      "category": "concert",
-      "shows": [
-        {
-          "date": "2026-12-31",
-          "start": "21:30"
-        },
-        {
-          "date": "2027-01-01",
-          "start": "19:30"
-        }
-      ],
-      "durationMin": null,
-      "source": "https://kaitaksportspark.com.hk/tc/events-tickets/fwd-insurance-presents-aaron-kwok-iconic-moment-live-in-kai-tak-26-27"
-    },
-    {
-      "id": "awe-usca-2026",
-      "importKey": "awe:25095",
-      "title": "PURDORI呈獻 2026年度叱咤樂壇流行榜頒獎典禮",
-      "venue": "亞博館 AsiaWorld-Arena",
-      "area": "機場",
-      "category": "concert",
-      "shows": [
-        {
-          "date": "2027-01-01",
-          "start": "19:00"
-        }
-      ],
-      "durationMin": null,
-      "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/usca-2026/?event_type=Concert&ebmsid=25095"
-    },
-    {
-      "id": "urbtix-HU27SKY",
-      "importKey": "urbtix:HU27SKY",
-      "title": "新群英劇藝社: 端鳳鳴劇團 粵劇演出",
-      "venue": "高山劇場 新翼演藝廳",
-      "area": "高山劇場",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2027-01-01",
-          "start": "19:30"
-        },
-        {
-          "date": "2027-01-02",
-          "start": "19:30"
-        }
-      ],
-      "durationMin": 210,
-      "source": "https://www.urbtix.hk/event-detail/15955"
-    },
-    {
-      "id": "urbtix-LK26RC",
-      "importKey": "urbtix:LK26RC",
-      "title": "春天戲曲發展 粵劇《荷池影美》及《折子戲精選》－屯門大會堂場地夥伴計劃",
-      "venue": "屯門大會堂 演奏廳",
-      "area": "屯門大會堂",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2027-01-01",
-          "start": "13:45"
-        }
-      ],
-      "durationMin": 210,
-      "source": "https://www.urbtix.hk/event-detail/15835"
-    },
-    {
-      "id": "urbtix-HU26KBOOTS",
-      "importKey": "urbtix:HU26KBOOTS",
-      "title": "百老匯原版音樂劇《長靴皇后》",
-      "venue": "東九文化中心 劇院",
-      "area": "東九文化中心",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2027-01-01",
-          "start": "14:00"
-        },
-        {
-          "date": "2027-01-01",
-          "start": "19:00"
-        },
-        {
-          "date": "2027-01-02",
-          "start": "14:00"
-        },
-        {
-          "date": "2027-01-02",
-          "start": "19:00"
-        },
-        {
-          "date": "2027-01-03",
-          "start": "14:00"
-        }
-      ],
-      "durationMin": 150,
-      "source": "https://www.urbtix.hk/event-detail/15901"
-    },
-    {
-      "id": "urbtix-HR27NANA",
-      "importKey": "urbtix:HR27NANA",
-      "title": "鑼鼓喧天．藝萃元朗 — 唐滌生名劇選 《洛神》《帝女花》《再世紅梅記》",
-      "venue": "元朗劇院 演藝廳",
-      "area": "元朗劇院",
-      "category": "show",
-      "shows": [
-        {
-          "date": "2027-01-01",
-          "start": "19:15"
-        },
-        {
-          "date": "2027-01-02",
-          "start": "14:15"
-        },
-        {
-          "date": "2027-01-03",
-          "start": "14:15"
-        }
-      ],
-      "durationMin": null,
-      "source": "https://www.urbtix.hk/event-detail/15803"
-    },
     {
       "id": "awe-qwer-2027",
       "importKey": "awe:27441",
@@ -147,6 +19,22 @@
       ],
       "durationMin": null,
       "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/2026-2027-qwer-world-tour-in-hong-kong/?event_type=Concert&ebmsid=27441"
+    },
+    {
+      "id": "urbtix-HU27SKY",
+      "importKey": "urbtix:HU27SKY",
+      "title": "新群英劇藝社: 端鳳鳴劇團 粵劇演出",
+      "venue": "高山劇場 新翼演藝廳",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-02",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/15955"
     },
     {
       "id": "urbtix-HU27SKY2",
@@ -183,6 +71,79 @@
       ],
       "durationMin": 135,
       "source": "https://www.urbtix.hk/event-detail/15696"
+    },
+    {
+      "id": "urbtix-HU27UTD",
+      "importKey": "urbtix:HU27UTD",
+      "title": "末日廿四",
+      "venue": "香港文化中心",
+      "area": "文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-02",
+          "start": "15:00"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "20:00"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "15:00"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "20:00"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15846",
+      "note": "官方資料未列明哪個廳，人數可能較少"
+    },
+    {
+      "id": "urbtix-HU26KBOOTS",
+      "importKey": "urbtix:HU26KBOOTS",
+      "title": "百老匯原版音樂劇《長靴皇后》",
+      "venue": "東九文化中心 劇院",
+      "area": "東九文化中心",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-02",
+          "start": "14:00"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "14:00"
+        }
+      ],
+      "durationMin": 150,
+      "source": "https://www.urbtix.hk/event-detail/15901"
+    },
+    {
+      "id": "urbtix-HR27NANA",
+      "importKey": "urbtix:HR27NANA",
+      "title": "鑼鼓喧天．藝萃元朗 — 唐滌生名劇選 《洛神》《帝女花》《再世紅梅記》",
+      "venue": "元朗劇院 演藝廳",
+      "area": "元朗劇院",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-01-02",
+          "start": "14:15"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "14:15"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/15803"
     },
     {
       "id": "urbtix-HR27AMG",
@@ -1398,6 +1359,70 @@
       ],
       "durationMin": null,
       "source": "https://www.urbtix.hk/event-detail/15038"
+    },
+    {
+      "id": "urbtix-HU27LOVE",
+      "importKey": "urbtix:HU27LOVE",
+      "title": "《愛在社區的故事》慈善音樂會",
+      "venue": "香港文化中心 音樂廳",
+      "area": "文化中心",
+      "category": "concert",
+      "shows": [
+        {
+          "date": "2027-02-16",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-02-17",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": null,
+      "source": "https://www.urbtix.hk/event-detail/16005"
+    },
+    {
+      "id": "urbtix-HU27ESCT",
+      "importKey": "urbtix:HU27ESCT",
+      "title": "東昇粵劇團 粵劇演出",
+      "venue": "高山劇場 新翼演藝廳",
+      "area": "高山劇場",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-02-16",
+          "start": "19:15"
+        },
+        {
+          "date": "2027-02-17",
+          "start": "19:15"
+        },
+        {
+          "date": "2027-02-18",
+          "start": "19:15"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/16049"
+    },
+    {
+      "id": "urbtix-HR27GUAN",
+      "importKey": "urbtix:HR27GUAN",
+      "title": "關公月下釋貂蟬",
+      "venue": "沙田大會堂 演奏廳",
+      "area": "沙田大會堂",
+      "category": "show",
+      "shows": [
+        {
+          "date": "2027-02-16",
+          "start": "19:30"
+        },
+        {
+          "date": "2027-02-17",
+          "start": "19:30"
+        }
+      ],
+      "durationMin": 210,
+      "source": "https://www.urbtix.hk/event-detail/16054"
     },
     {
       "id": "awe-2027-evan-tour-in-hong-kong",
